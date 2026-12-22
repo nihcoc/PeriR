@@ -5,6 +5,418 @@
 	(uuid "10bc14f8-601f-4b39-98b2-0ea98d9667b9")
 	(paper "A3")
 	(lib_symbols
+		(symbol "Device:D_Zener"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Zener"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Zener diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Zener_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Zener_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "PeriR:TPS259472xRPW"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -10.16 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPS259472xRPW"
+				(at 2.54 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "PeriR:Texas_RPW0010A_VQFN-HR-10_2x2mm"
+				(at 0 -16.51 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps25947.pdf"
+				(at 0 -19.05 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "2.7-23 V, 5.5 A eFuse, reverse polarity and reverse current blocking, pin-selectable overvoltage clamp, VQFN-HR-10"
+				(at 0 -21.59 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPS259472xRPW_0_1"
+				(rectangle
+					(start -10.16 10.16)
+					(end 10.16 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TPS259472xRPW_1_1"
+				(pin power_in line
+					(at -12.7 7.62 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "EN/UVLO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "OVCSEL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -7.62 0)
+					(length 2.54)
+					(name "PGTH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "PG"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "DVDT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name "ITIMER"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -7.62 180)
+					(length 2.54)
+					(name "ILM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -12.7 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Barrel_Jack"
 			(pin_names
 				(offset 1.016)
@@ -3082,12 +3494,6 @@
 		(uuid "c1cceb54-5c48-47ba-9f77-04e212d1a9c9")
 	)
 	(junction
-		(at 214.63 257.81)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d2b8b169-69ba-4d1a-8167-af481b390c24")
-	)
-	(junction
 		(at 243.84 195.58)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4469,16 +4875,6 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 257.81) (xy 214.63 262.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6dc43fce-821a-4fd8-b0d1-2554f7a78499")
-	)
-	(wire
-		(pts
 			(xy 361.95 106.68) (xy 361.95 104.14)
 		)
 		(stroke
@@ -4986,16 +5382,6 @@
 			(type default)
 		)
 		(uuid "988ee758-83da-49dc-a490-cb8e2a1e76a5")
-	)
-	(wire
-		(pts
-			(xy 214.63 262.89) (xy 218.44 262.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "98f910a0-2fa1-437d-b42b-7fb0b8c3e714")
 	)
 	(wire
 		(pts
@@ -5566,16 +5952,6 @@
 			(type default)
 		)
 		(uuid "ce39b080-699f-4600-9566-fdbd5306ea30")
-	)
-	(wire
-		(pts
-			(xy 347.98 36.83) (xy 347.98 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce624377-3258-4ebb-9d71-70f65b4a510f")
 	)
 	(wire
 		(pts
@@ -6366,6 +6742,99 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(junction
+		(at 355.6 41.91)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4cea43cc-89d4-4107-9891-d0a3b5fcf485")
+	)
+	(junction
+		(at 355.6 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8397d79b-90ad-4000-9652-f285955b3295")
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 355.6 45.72 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fd3840a6-5246-47f8-8df5-509e4bcb670e")
+		(property "Reference" "D15"
+			(at 358.14 44.45 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SMBJ6.0A"
+			(at 358.14 46.99 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMB"
+			(at 355.6 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "TVS diode, 6 V standoff, unidirectional"
+			(at 355.6 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a76bc7cd-1734-414e-8acc-bb08f02e92e0")
+		)
+		(pin "2"
+			(uuid "4892f11c-70aa-441f-88a7-1e64ec788165")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "D15")
+					(unit 1)
+				)
 			)
 		)
 	)
@@ -8862,7 +9331,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100K"
+		(property "Value" "4.7K"
 			(at 101.6 214.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9470,84 +9939,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 347.98 36.83 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "68b50946-326f-4a56-80b0-2cd445f2fe1f")
-		(property "Reference" "#PWR0290"
-			(at 347.98 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 347.98 31.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 347.98 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 347.98 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 347.98 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8bfe362c-e771-4c30-9f7d-2b03cc50e194")
-		)
-		(instances
-			(project "PeriSDR"
-				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
-					(reference "#PWR0290")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 233.68 72.39 90)
 		(unit 1)
@@ -9805,7 +10196,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100K"
+		(property "Value" "4.7K"
 			(at 250.19 212.0899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17366,5 +17757,1580 @@
 				)
 			)
 		)
+	)
+	(label "VIN_5V"
+		(at 347.98 41.91 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fdcf74c1-944b-47c6-83d1-5d301725e759")
+	)
+	(symbol
+		(lib_id "PeriR:TPS259472xRPW")
+		(at 88.9 261.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e0a5a243-f22c-4a68-9993-6e55934f5327")
+		(property "Reference" "U13"
+			(at 80.01 249.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TPS259472ARPW"
+			(at 93.98 249.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PeriR:Texas_RPW0010A_VQFN-HR-10_2x2mm"
+			(at 88.9 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps25947.pdf"
+			(at 88.9 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "5.5 A eFuse, reverse polarity protection, 5.7 V clamp (OVCSEL open), auto-retry"
+			(at 88.9 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e2862bc-96a2-487a-becd-08a4569c6f3b")
+		)
+		(pin "2"
+			(uuid "45492451-7b13-4ba3-b5e2-c8dc3fdaad14")
+		)
+		(pin "3"
+			(uuid "6007e545-f98c-4936-81ab-a3e5005efe12")
+		)
+		(pin "4"
+			(uuid "023e0bb3-60c8-4983-8075-7e8f16107abd")
+		)
+		(pin "5"
+			(uuid "56c5f2cb-cc2f-488d-93be-857bca6251ab")
+		)
+		(pin "6"
+			(uuid "96f5edce-6e13-4564-9396-7e0401bbd8e5")
+		)
+		(pin "7"
+			(uuid "51827fae-dbad-48da-934e-556c95cbda7a")
+		)
+		(pin "8"
+			(uuid "f000c99d-7c51-400d-b448-7f9230f6d873")
+		)
+		(pin "9"
+			(uuid "e8c39aba-35ba-4b8b-9a9c-12154e5ed597")
+		)
+		(pin "10"
+			(uuid "5f58c1c1-7571-4a5d-a5fd-b4cab640fc88")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "U13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 30.48 254.0) (xy 76.2 254.0)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fcedd39-0d38-402d-9f99-0b118f6be7a7")
+	)
+	(label "VIN_5V"
+		(at 30.48 254.0 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "36f884f0-b48c-4761-bbdd-6417409ea3e1")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 38.1 257.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4634f52e-bdcc-45a8-b800-3cadab4e85c8")
+		(property "Reference" "C330"
+			(at 40.64 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF"
+			(at 40.64 259.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 38.1 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 38.1 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "075be4d4-1e10-49e1-bdc3-fdecca44b780")
+		)
+		(pin "2"
+			(uuid "74b6808a-4944-4b16-8e74-27779e711e64")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "C330")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 38.1 254.0)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5d25f385-5175-479f-87c3-6b0c8c0f0bd8")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 38.1 261.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "67373962-0845-40a2-850e-a4a6f3d348ef")
+		(property "Reference" "#PWR0920"
+			(at 38.1 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 38.1 265.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 38.1 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 38.1 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "66915e84-da48-494e-8aba-bb3cce750c59")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "#PWR0920")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 50.8 257.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b091e8d0-6b20-40f3-be8a-dce21d2acf76")
+		(property "Reference" "R142"
+			(at 53.34 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "470K"
+			(at 53.34 259.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 50.8 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 50.8 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "05281af1-203e-4b62-a11b-e532d7a61e34")
+		)
+		(pin "2"
+			(uuid "056098cd-e3a3-407d-9750-602c3d6bf2c2")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "R142")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 50.8 254.0)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d96a9d3f-fb23-4157-896d-fb347dcf0e36")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 50.8 267.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "517ef8dd-91d5-4f2c-bfb9-fd7407873de1")
+		(property "Reference" "R143"
+			(at 53.34 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "180K"
+			(at 53.34 269.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 50.8 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 50.8 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "722a1968-5a34-4459-a89c-f7d582535c02")
+		)
+		(pin "2"
+			(uuid "7ee655db-c8a2-43b5-acf8-451fcdae4e04")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "R143")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 50.8 261.62) (xy 50.8 264.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "811b6a12-38c8-440e-863d-b94e9f428e68")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 50.8 271.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a934b9a7-b263-4dd9-bf98-79564bd1d8f5")
+		(property "Reference" "#PWR0921"
+			(at 50.8 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 50.8 275.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "94b44f04-7fa0-486e-8b1c-7444d27e66d6")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "#PWR0921")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 50.8 261.62) (xy 63.5 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea84e5b1-6de3-4230-8adc-25578d5608f4")
+	)
+	(wire
+		(pts
+			(xy 63.5 261.62) (xy 63.5 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5f81055-40e3-43a7-b79d-c07259af86d4")
+	)
+	(wire
+		(pts
+			(xy 63.5 259.08) (xy 76.2 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2d520d0-da60-4a5d-ae7c-221295af922a")
+	)
+	(junction
+		(at 50.8 261.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "34950292-737f-4369-b086-50eabe74f5d6")
+	)
+	(no_connect
+		(at 76.2 264.16)
+		(uuid "27130909-7d32-4d3b-8ce4-4feb42977e22")
+	)
+	(wire
+		(pts
+			(xy 76.2 269.24) (xy 71.12 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e02167ab-55d0-4f51-97b4-26c27d2bace9")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 71.12 269.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "84bc66fa-136b-4af6-80e1-f926f7550625")
+		(property "Reference" "#PWR0922"
+			(at 71.12 269.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 71.12 273.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 71.12 269.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 269.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 71.12 269.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b76a0dc-2cd3-4915-82ee-db129332c044")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "#PWR0922")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 101.6 254.0) (xy 116.84 254.0)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "396e0625-1cee-4756-be0b-ab6f72939b85")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 116.84 254.0 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2adb5e40-3ae4-4280-b78b-cdfa91804605")
+		(property "Reference" "#PWR0923"
+			(at 116.84 254.0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 116.84 250.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 254.0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 254.0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 116.84 254.0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a6e3b7ae-2f19-419a-a221-b5f89aebf538")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "#PWR0923")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 101.6 259.08)
+		(uuid "d486ecd0-5423-47ed-8965-f85b2d5582c1")
+	)
+	(wire
+		(pts
+			(xy 101.6 264.16) (xy 127.0 264.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae95a557-fb5f-437f-b931-b5f4b13bfe55")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 127.0 267.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a2fe13f6-4677-423b-8c0f-cb4f5b524d6d")
+		(property "Reference" "C331"
+			(at 129.54 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3.3nF"
+			(at 129.54 269.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 127.0 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127.0 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 127.0 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ef3e1b89-89da-4876-b8cb-df1dc8b7955c")
+		)
+		(pin "2"
+			(uuid "ec9381a7-db8f-4dac-a6da-a71547e251f4")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "C331")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 127.0 271.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cc3208af-a04d-4922-90dd-59c6f599e9ff")
+		(property "Reference" "#PWR0924"
+			(at 127.0 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 127.0 275.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127.0 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127.0 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 127.0 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e3be4357-86f9-435c-b8a0-34845e4be57c")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "#PWR0924")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 101.6 266.7) (xy 116.84 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f99a7b1-96e9-49fe-a3d0-4fb7c2834c62")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 116.84 270.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "76f92753-9625-448f-b4d7-41fd56c1bfbe")
+		(property "Reference" "C332"
+			(at 119.38 269.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2nF"
+			(at 119.38 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 116.84 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 116.84 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "837225ea-fb47-4824-be1a-dcb8c16e69d9")
+		)
+		(pin "2"
+			(uuid "efc53459-65c5-4908-a922-226237472bc4")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "C332")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 116.84 274.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c44b1718-ee84-4d93-9fdf-f6ba01dbd5ff")
+		(property "Reference" "#PWR0925"
+			(at 116.84 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 116.84 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 116.84 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a4d2a9a5-ae9e-436e-8770-2e68432818d4")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "#PWR0925")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 101.6 269.24) (xy 106.68 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13f88418-4eb2-4b43-b169-07d1233a375c")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 106.68 273.05 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "724919fa-5d5d-4dfe-97ae-a9bcdae2539b")
+		(property "Reference" "R144"
+			(at 109.22 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "604R 1%"
+			(at 109.22 274.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 106.68 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 106.68 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "811699a3-4357-4b6a-9327-51c548125812")
+		)
+		(pin "2"
+			(uuid "867b0e40-8375-4b06-b910-a5fd12260a5b")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "R144")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 106.68 276.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "39ed1311-5e70-46e2-89bc-0d3c89262583")
+		(property "Reference" "#PWR0926"
+			(at 106.68 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 106.68 280.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5849f612-7516-4e5c-a76d-be4365d5b3dd")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "#PWR0926")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 88.9 274.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5f7cb453-c1b4-4275-a611-e4b07b560a85")
+		(property "Reference" "#PWR0927"
+			(at 88.9 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 88.9 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 88.9 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8929c6ce-c851-4ecd-b3e5-fd7d1f856398")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "#PWR0927")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "REV B: 5 V input eFuse (B12): 5.5 A limit (604R), UVLO 4.3 V, 5.7 V clamp, reverse-polarity protected"
+		(exclude_from_sim no)
+		(at 20.32 245.11 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "8708493c-0420-402e-8dcf-0836b0a0b305")
+	)
+	(global_label "TX_PA_EN"
+		(shape input)
+		(at 218.44 262.89 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "75a07935-3dd6-4901-81cb-935ea945288b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 218.44 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 147.32 261.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9458e579-31d1-4629-988b-3f8fadfed11c")
+		(property "Reference" "R141"
+			(at 149.86 260.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10K"
+			(at 149.86 262.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 147.32 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 147.32 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "edb99a47-0b68-4a56-ae24-a3b1d76e1e05")
+		)
+		(pin "2"
+			(uuid "9f6e2554-8bed-415d-a152-0e15d5d2b4b4")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "R141")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "TX_PA_EN"
+		(shape input)
+		(at 147.32 257.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9d2c96fa-9b99-4961-878c-119649c44275")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 147.32 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 147.32 265.43 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d748dcd-5834-408f-9f61-992e6ca67afd")
+		(property "Reference" "#PWR0928"
+			(at 147.32 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 147.32 269.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 147.32 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "59e4ee70-650a-4d6d-a764-548cded7aea6")
+		)
+		(instances
+			(project "PeriSDR"
+				(path "/a011d923-be6e-464f-9201-ae2ca6467e55/5b5cccc9-ea6a-4905-8fbc-69c17a7432c1"
+					(reference "#PWR0928")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "REV B: PA supply enable, off until the FPGA drives it (B14)"
+		(exclude_from_sim no)
+		(at 139.7 251.46 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "4cff2f3a-aecf-4108-9bf5-97c794f7504b")
 	)
 )

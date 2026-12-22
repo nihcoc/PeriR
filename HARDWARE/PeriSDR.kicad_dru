@@ -1,0 +1,13 @@
+(version 1)
+# P/N length rules from docs/board_revision_review.md section 7.2 (track + via length)
+# AD9364 pairs are matched by delay, not length (owner request): picoseconds from the DIFF_100 tuning profile
+(rule "LVDS pair skew"
+  (constraint skew (max 1ps) (within_diff_pairs))
+  (condition "A.inDiffPair('AD_*')"))
+(rule "PCIe pair skew"
+  (constraint skew (max 0.1mm) (within_diff_pairs))
+  (condition "A.inDiffPair('PCIE_*')"))
+# JLC multilayer: 0.2 mm from a via hole to other copper. Planes keep it everywhere; tracks keep 0.15 mm where the BGA fanout has no room.
+(rule "plane to hole"
+  (constraint hole_clearance (min 0.2mm))
+  (condition "A.Type == 'Zone' || B.Type == 'Zone'"))

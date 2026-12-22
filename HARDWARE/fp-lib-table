@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "PeriR")(type "KiCad")(uri "${KIPRJMOD}/PeriR.pretty")(options "")(descr "PeriR rev B project footprints"))
+)

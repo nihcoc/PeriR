@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "PeriR")(type "KiCad")(uri "${KIPRJMOD}/PeriR.kicad_sym")(options "")(descr "PeriR rev B project symbols"))
+)
