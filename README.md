@@ -1,6 +1,17 @@
 # PeriR
 > Under Development!
 
+> [!NOTE]
+> **AI Disclosure**
+>
+> I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
+>
+> - **Rev A hardware ([the earlier files in this repo](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](https://github.com/nihcoc/PeriR/blob/main/perir-journal.md).
+> - **Firmware and software (in this repo, still in development):** Claude wrote most of the new FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase.
+> - **Rev B board (the current files in `HARDWARE`, still in development):** Claude reviewed my rev A design, then made the rev B schematic and PCB layout changes at my direction.
+>
+> The rev B board has not been made yet, and none of the new firmware or software has been tested on hardware.
+
 ---
 
 ## Abstract
@@ -155,18 +166,6 @@ Guides: [install](docs/guides/install.md) · [FPGA build](docs/guides/fpga-build
 
 - **OS:** [Kuiper Linux](https://wiki.analog.com/resources/tools-software/linux-software/kuiper-linux) by Analog Devices
 - **Reference HDL:** ([https://github.com/analogdevicesinc/hdl/blob/main/library/axi_ad9361/axi_ad9361.v](https://github.com/analogdevicesinc/hdl/blob/main/library/axi_ad9361/axi_ad9361.v))
-
----
-
-## AI Disclosure
-
-I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
-
-- **Rev A hardware ([the earlier files in this repo](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](https://github.com/nihcoc/PeriR/blob/main/perir-journal.md).
-- **Firmware and software (in this repo, still in development):** Claude wrote most of the new FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase.
-- **Rev B board (the current files in `HARDWARE`, still in development):** Claude reviewed my rev A design, then made the rev B schematic and PCB layout changes at my direction.
-
-The rev B board has not been made yet, and none of the new firmware or software has been tested on hardware.
 
 ---
 
