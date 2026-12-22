@@ -37,7 +37,7 @@ I started from the open-source [FreeSRP](http://electronics.kitchen/misc/freesrp
 ## How It Works
 
 ```mermaid
-flowchart LR
+flowchart TB
     ANT(["TX / RX<br/>SMA"]) <--> RF["RF front end<br/>baluns + TX amp"]
     RF <--> AD["AD9364<br/>transceiver"]
     AD <-->|"LVDS"| FPGA["Artix-7<br/>XC7A50T"]
