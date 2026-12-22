@@ -113,6 +113,18 @@ CM4 - FPGA - AD9364 software/digital design interface is in development.
 
 ---
 
+## AI Disclosure
+
+I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
+
+- **Rev A hardware (the files in this repo):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](https://github.com/nihcoc/PeriR/blob/main/perir-journal.md).
+- **Firmware and software (in development, not in this repo yet):** Claude wrote most of the new FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase.
+- **Rev B board (in development, not in this repo yet):** Claude reviewed my rev A design, then made the rev B schematic and PCB layout changes at my direction.
+
+The rev B board has not been made yet, and none of the new firmware or software has been tested on hardware.
+
+---
+
 ## Layers
 
 
