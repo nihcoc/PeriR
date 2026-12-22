@@ -140,6 +140,11 @@ Everything needed to go from antenna samples to an SDR app is in this repo. It a
 | [`examples/`](examples) | GNU Radio, SoapySDR, Python and C++ examples |
 | [`docs/`](docs) | Architecture, register map, data formats, API and guides |
 
+<p align="center">
+<img width="850" alt="PeriR radio app: spectrum and waterfall on the left, tuning, gain and transmit controls on the right" src="software/doc/ui-1280x720.png" />
+<br><sub>The radio app on a wide screen, fed a simulated signal. Not real reception.</sub>
+</p>
+
 <details>
 <summary><b>Build it</b></summary>
 

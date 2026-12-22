@@ -100,4 +100,5 @@ On a desktop: `build/software/perir-ui usb:<serial>`. Keys: arrows tune, +/- gai
 stops RX, digits open the frequency keypad (Enter = MHz), F11 switches full screen, Ctrl+Q quits. Tab
 goes through the other controls (yellow frame) and Esc leaves them; there, Space or Enter uses the
 control and Up/Down change a list. Starting a transmission takes Ctrl+Enter on the transmit button, so
-a stray key cannot do it; Space or Enter there stops it. Portrait layout screenshot: `software/doc/ui-720x1280.png`.
+a stray key cannot do it; Space or Enter there stops it. Screenshots, with a
+simulated signal: [wide](../../software/doc/ui-1280x720.png), [tall](../../software/doc/ui-720x1280.png).
