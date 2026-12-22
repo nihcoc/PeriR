@@ -34,21 +34,6 @@ The goal is a powerful, Linux-capable SDR transceiver with a compact form factor
 | **Interfaces** | PCIe 2.0 x1, USB2.0 |
 ---
 
-## Rev A to Rev B Changes
-
-The files in `HARDWARE` are now rev B. The rev A files are [here](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE).
-
-- **Clock:** AD9364 `DATA_CLK` moved to a clock-capable FPGA pair. `TX_D5` changed pins too.
-- **LVDS:** TX/RX pairs matched by delay, with ground under the TX pairs on layer 4.
-- **RF:** DC blocking caps around the TX amp, wideband chokes and caps for 70 MHz to 6 GHz, ground cutouts under the SMA pads.
-- **Power:** eFuse and TVS on the 5V input, stronger power-good pull-ups, cleaner power planes.
-- **USB/HDMI:** ESD protection on USB-C, current limits on USB-A and HDMI 5V, connector shells grounded.
-- **Fixes:** LEDs turned the right way round, QSPI flash and SD power pull-ups added, FT2232H `TEST` pin grounded.
-
-> Rev B has not been made or tested yet and may still change.
-
----
-
 ## Hardware Design
 
 Read my <a href="https://github.com/nihcoc/PeriR/blob/main/perir-journal.md">Hardware Journal and 120 Hours of footage of my entire design process</a> here!
@@ -124,6 +109,23 @@ Read my <a href="https://github.com/nihcoc/PeriR/blob/main/perir-journal.md">Har
 | **PGA-102+** | [Main Reference](https://www.minicircuits.com/pdfs/PGA-102+.pdf)|
 
 
+
+---
+
+## Hardware Status: Rev B (untested)
+
+> Rev B has not been made or tested yet and may still change.
+
+The files in `HARDWARE` are now rev B. The rev A files are [here](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE).
+
+### Changes from Rev A
+
+- **Clock:** AD9364 `DATA_CLK` moved to a clock-capable FPGA pair. `TX_D5` changed pins too.
+- **LVDS:** TX/RX pairs matched by delay, with ground under the TX pairs on layer 4.
+- **RF:** DC blocking caps around the TX amp, wideband chokes and caps for 70 MHz to 6 GHz, ground cutouts under the SMA pads.
+- **Power:** eFuse and TVS on the 5V input, stronger power-good pull-ups, cleaner power planes.
+- **USB/HDMI:** ESD protection on USB-C, current limits on USB-A and HDMI 5V, connector shells grounded.
+- **Fixes:** LEDs turned the right way round, QSPI flash and SD power pull-ups added, FT2232H `TEST` pin grounded.
 
 ---
 
