@@ -1,8 +1,7 @@
 # PeriR
-> Under Development!
+> Under Development! Design Not Tested
 
-> [!NOTE]
-> **AI Disclosure**
+> **Use of AI**
 >
 > I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
 >
