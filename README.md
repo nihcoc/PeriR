@@ -124,7 +124,7 @@ Rev B is laid out but not made, and it may still change. The files in [`HARDWARE
 - **RF:** DC blocking caps around the TX amp, wideband chokes and caps for 70 MHz to 6 GHz, ground cutouts under the SMA pads.
 - **Power:** eFuse and TVS on the 5V input, stronger power-good pull-ups, cleaner power planes.
 - **USB/HDMI:** ESD protection on USB-C, current limits on USB-A and HDMI 5V, connector shells grounded.
-- **Fixes:** LEDs turned the right way round, QSPI flash and SD power pull-ups added, FT2232H `TEST` pin grounded.
+- **Fixes:** LEDs turned the right way round, QSPI flash and SD power pull-ups added, FT2232H `TEST` pin grounded, USB-C and 12 MHz crystal pads redrawn to fit the listed parts.
 
 ## Software
 
@@ -175,8 +175,6 @@ The CM4 software is written for 64-bit Raspberry Pi OS. The FPGA design uses Ana
 
 About **$485** excluding shipping for the rev A parts, including the CM4 and board assembly. Parts added in rev B have no prices yet. The list is also available as a [CSV](periR_BOM.csv).
 
-> J2, J5, J7, J9 and J10: check that the listed connector fits the pads before ordering. J10 also needs a jack rated for 6A, the listed one is 3A.
-
 <details>
 <summary><b>Show the full parts list</b></summary>
 
@@ -190,7 +188,7 @@ About **$485** excluding shipping for the rev A parts, including the CM4 and boa
 | 6 | C720616 | HDMI-001S | XUNPU | SMD | J5 | HDMI-A Receptacle Connector 19 Position Surface Mount, Right Angle | 5 | 5 | 0.2424 | 1.21 | [Link](https://www.lcsc.com/product-detail/C720616.html) |
 | 7 | C2765186 | TYPE-C 16PIN 2MD(073) | SHOU HAN | SMD | J9 | USB-C (USB TYPE-C) Receptacle Connector 16 Position Surface Mount, Right Angle | 20 | 20 | 0.0707 | 1.41 | [Link](https://www.lcsc.com/product-detail/C2765186.html) |
 | 8 | C7529389 | TF-CARD H1.8 | SHOU HAN | SMD | J2 | Micro SD card (TF card) Connector and Ejector Push-Push Surface Mount | 10 | 10 | 0.0608 | 0.61 | [Link](https://www.lcsc.com/product-detail/C7529389.html) |
-| 9 | C720557 | DC-005-A200 | XUNPU | Through Hole | J10 | Power Barrel Connector Jack 2mm ID 6.4mm OD Through Hole, Right Angle | 5 | 5 | 0.1294 | 0.65 | [Link](https://www.lcsc.com/product-detail/C720557.html) |
+| 9 | --- | PJ-063AH | CUI | Through Hole | J10 | Power barrel jack, 5V input | 1 | --- | --- | --- | --- |
 | 10 | C85837 | BLM21AG601SN1D | muRata | 0805 | FB4 | 600Ω@100MHz 1 Line Ferrite Bead 0805 700mA 210mΩ | 20 | 20 | 0.0618 | 1.24 | [Link](https://www.lcsc.com/product-detail/C85837.html) |
 | 11 | C424649 | DF40HC(3.0)-100DS-0.4V(51) | HRS | SMD, P=0.4mm | H1 | High-Density Board-to-Board Connector 100-pos 0.4mm pitch | 2 | 1 | 1.8918 | 3.78 | [Link](https://www.lcsc.com/product-detail/C424649.html) |
 | 12 | C25120 | 0402WGF499JTCE | UNI-ROYAL | 0402 | R33 | 49.9Ω ±1% 62.5mW 0402 Thick Film Resistor | 100 | 100 | 0.0011 | 0.11 | [Link](https://www.lcsc.com/product-detail/C25120.html) |

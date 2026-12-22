@@ -24052,7 +24052,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "SamacSys_Parts:FA128400000MF20XK"
+		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 			(at 101.6 180.67 0)
 			(hide yes)
 			(show_name no)
@@ -24064,7 +24064,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://support.epson.biz/td/api/doc_check.php?dl=brief_FA-128&lang=en"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_Yangxing-Tech-X322512MSB4SI_C9002.pdf"
 			(at 101.6 80.67 0)
 			(hide yes)
 			(show_name no)
@@ -24076,7 +24076,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "Crystals MINI XTL MHZ +/-10PPM +/-20PPM -40-85C 10PF BULK"
+		(property "Description" "Crystal 12 MHz, 20 pF, 3.2 x 2.5 mm"
 			(at 138.43 275.59 0)
 			(hide yes)
 			(show_name no)
@@ -24087,7 +24087,7 @@
 				)
 			)
 		)
-		(property "Height" "0.5"
+		(property "Height" "0.7"
 			(at 101.6 -119.33 0)
 			(hide yes)
 			(show_name no)
@@ -24099,7 +24099,7 @@
 				(justify left top)
 			)
 		)
-		(property "Mouser Part Number" "732-FA-12840MF20X-K"
+		(property "Mouser Part Number" ""
 			(at 101.6 -219.33 0)
 			(hide yes)
 			(show_name no)
@@ -24111,7 +24111,7 @@
 				(justify left top)
 			)
 		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Epson-Timing/FA-128-40.0000MF20X-K?qs=f9yNj16SXrLOSSlM3nJKug%3D%3D"
+		(property "Mouser Price/Stock" ""
 			(at 101.6 -319.33 0)
 			(hide yes)
 			(show_name no)
@@ -24123,7 +24123,7 @@
 				(justify left top)
 			)
 		)
-		(property "Manufacturer_Name" "Epson Timing"
+		(property "Manufacturer_Name" "YXC"
 			(at 101.6 -419.33 0)
 			(hide yes)
 			(show_name no)
@@ -24135,7 +24135,7 @@
 				(justify left top)
 			)
 		)
-		(property "Manufacturer_Part_Number" "FA-128 40.0000MF20X-K"
+		(property "Manufacturer_Part_Number" "X322512MSB4SI"
 			(at 101.6 -519.33 0)
 			(hide yes)
 			(show_name no)
@@ -27073,7 +27073,7 @@
 				(justify left top)
 			)
 		)
-		(property "Manufacturer_Part_Number" "93C46B/SN"
+		(property "Manufacturer_Part_Number" "93LC46B-I/SN"
 			(at 101.6 840.03 0)
 			(hide yes)
 			(show_name no)
@@ -27085,7 +27085,7 @@
 				(justify left top)
 			)
 		)
-		(property "Mouser Part Number" "579-93C46B/SN"
+		(property "Mouser Part Number" ""
 			(at 101.6 940.03 0)
 			(hide yes)
 			(show_name no)
@@ -27097,7 +27097,7 @@
 				(justify left top)
 			)
 		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Microchip-Technology/93C46B-SN?qs=DYhulPWWrtspXq6kuQdcRg%3D%3D"
+		(property "Mouser Price/Stock" ""
 			(at 101.6 1040.03 0)
 			(hide yes)
 			(show_name no)
@@ -27109,7 +27109,7 @@
 				(justify left top)
 			)
 		)
-		(property "Arrow Part Number" "93C46B/SN"
+		(property "Arrow Part Number" ""
 			(at 101.6 1140.03 0)
 			(hide yes)
 			(show_name no)
@@ -27121,7 +27121,7 @@
 				(justify left top)
 			)
 		)
-		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/93c46bsn/microchip-technology?region=nac"
+		(property "Arrow Price/Stock" ""
 			(at 101.6 1240.03 0)
 			(hide yes)
 			(show_name no)
@@ -29349,7 +29349,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_JAE_DX07S016JA1R1500"
+		(property "Footprint" "PeriR:USB_C_Shouhan_TYPE-C-16PIN-2MD-073"
 			(at 39.37 222.25 0)
 			(hide yes)
 			(show_name no)
