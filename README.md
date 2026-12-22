@@ -1,94 +1,97 @@
+<div align="center">
+
 # PeriR
-> Under Development! Design Not Tested
+
+**A Linux-capable software-defined radio on a single board**
+
+Artix-7 FPGA · AD9364 transceiver · Raspberry Pi Compute Module 4
+
+`70 MHz – 6 GHz` &nbsp; `up to 56 MHz bandwidth` &nbsp; `TX + RX` &nbsp; `PCIe + USB`
+
+[Hardware](#hardware) · [Status](#hardware-status-rev-b-untested) · [Software](#software) · [Layers](#board-layers) · [Parts](#bill-of-materials) · [Journal](perir-journal.md)
+
+<img width="850" alt="3D render of the PeriR rev B board" src="IMAGES/board_angle.png" />
+
+*3D render of rev B. Some parts have no 3D model, so they show as bare pads.*
+
+</div>
+
+> **Under development! Design not tested.** The rev B board has not been made yet, and none of the new firmware or software has run on hardware.
 
 > **Use of AI**
 >
 > I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
 >
-> - **Rev A hardware ([the earlier files in this repo](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](https://github.com/nihcoc/PeriR/blob/main/perir-journal.md).
-> - **Firmware and software (in this repo, still in development):** Claude wrote most of the new FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase.
-> - **Rev B board (the current files in `HARDWARE`, still in development):** Claude reviewed my rev A design, then made the rev B schematic and PCB layout changes at my direction.
->
-> The rev B board has not been made yet, and none of the new firmware or software has been tested on hardware.
+> - **Rev A hardware ([earlier files](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](perir-journal.md).
+> - **Rev B hardware (current files):** Claude reviewed my rev A design, then made the schematic and PCB layout changes at my direction.
+> - **Firmware and software:** Claude wrote most of the FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase.
 
----
+## About
 
-## Abstract
+PeriR, short for PeriRadio, is a custom software-defined radio I designed around the Analog Devices AD9364 transceiver. A Xilinx Artix-7 FPGA handles the raw sample stream, and a Compute Module 4 runs Linux on the same board, so the radio doesn't need a separate PC. It can also plug into a PC over USB.
 
-A custom Software Defined Radio (SDR) HAT built around the Xilinx Artix-7 XC7A50T FPGA and Analog Devices AD9364 RF transceiver.
-This project is inspired by the [FreeSRP](http://electronics.kitchen/misc/freesrp/) open-source SDR by Lukas Lao Beyer and design references from the  <a href="https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms4-ebz">FMCOMMS4</a>.
+The goal is a powerful, compact transceiver that eventually becomes a handheld device like the HackRF Portapack.
 
-The goal is a powerful, Linux-capable SDR transceiver with a compact form factor and eventually, a handheld device like the HackRF Portapack.
+I started from the open-source [FreeSRP](http://electronics.kitchen/misc/freesrp/) by Lukas Lao Beyer and the Analog Devices [FMCOMMS4](https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms4-ebz) reference design. The whole process, including the wrong turns and about 120 hours of recordings, is in my **[hardware journal](perir-journal.md)**.
 
----
+## How It Works
 
-## Key Specifications
+```mermaid
+flowchart LR
+    ANT(["TX / RX<br/>SMA"]) <--> RF["RF front end<br/>baluns + TX amp"]
+    RF <--> AD["AD9364<br/>transceiver"]
+    AD <-->|"LVDS"| FPGA["Artix-7<br/>XC7A50T"]
+    FPGA <-->|"PCIe 2.0 x1"| CM4["Compute Module 4<br/>Linux"]
+    FPGA <-->|"FT2232HL"| USB["USB-C<br/>to a PC"]
+    CM4 --- IO["HDMI · DSI<br/>USB-A · microSD"]
+```
 
 | Feature | Detail |
 |---|---|
-| **SoM** | Compute Module 4 |
-| **FPGA** | Xilinx Artix-7 XC7A50T FPGA |
-| **RF Transceiver** | Analog Devices AD9364 |
-| **Frequency Range** | 70 MHz – 6.0 GHz |
-| **Bandwidth** | 200 kHz – 56 MHz |
-| **Interfaces** | PCIe 2.0 x1, USB2.0 |
----
+| **Transceiver** | AD9364, 1 TX + 1 RX, 70 MHz – 6 GHz, 200 kHz – 56 MHz bandwidth |
+| **FPGA** | Xilinx Artix-7 XC7A50T-2CSG325I |
+| **Computer** | Raspberry Pi Compute Module 4 Lite, boots from microSD |
+| **Sample rate (by design)** | Up to 61.44 MS/s over PCIe, about 1.9 MS/s (16-bit) or 3.8 MS/s (8-bit) over USB 2.0 |
+| **Board** | 6 layers, about 137 × 81 mm, JLC06161H-3313A stack-up |
+| **Power** | 5V barrel jack, about 5.5A limit |
 
-## Hardware Design
+## Hardware
 
-Read my <a href="https://github.com/nihcoc/PeriR/blob/main/perir-journal.md">Hardware Journal and 120 Hours of footage of my entire design process</a> here!
+KiCad files are in [`HARDWARE/`](HARDWARE).
 
 ### RF
-- **Balun:** TCM1-63AX+ wideband RF transformer (10MHz to 6GHz)
-- **Clock:** 40 MHz TCXO
-- **Power:** ADP1754ACPZ-1.3-R7 (Recommended by AD)
-- **TX Power Amp:** PGA-102 (dedicated clean 3.3V supply, switched by the FPGA)
-- **Trace:** Output traces are 50Ω controlled for the JLC06161H-3313A stack-up, Co-planar and no solder mask
 
+- **Baluns:** TCM1-63AX+ wideband transformers (10 MHz to 6 GHz) between the AD9364 and the SMA ports.
+- **TX amp:** PGA-102+ on its own clean 3.3V supply, which the FPGA switches on and off.
+- **Clock:** 40 MHz TCXO, with a connector for an external reference.
+- **Traces:** 50Ω coplanar lines with no solder mask, over ground planes.
 
+### Power
 
-### Power Architecture
-
-| Rail | IC | Current | 
+| Rail | Regulator | Rated current |
 |---|---|---|
-| 1.0V | TPS62130A | 3A | 
-| 1.8V | TPS62130A | 3A | 
-| 3.3V | TPS62130A | 3A | 
-| 2.5V | TPS62130A | 3A | 
-| 1.2V | TPS62130A | 3A | 
-| 1.3V | ADP1754ACPZ-1.3-R7 | 3A |
-| 5V | External connector, eFuse (TPS259472) and TVS | ~ 5.5A limit |
+| 1.0V, 1.2V, 1.8V, 2.5V, 3.3V | 5 × TPS62130A buck converters | 3A each |
+| 1.3V (RF and synthesizer) | 2 × ADP1754 low-noise LDOs | 1.2A each |
+| 3.3V TX amp | NCP700B LDO | 200mA |
+| 5V input | TPS259472 eFuse + TVS diode | ~5.5A limit |
 
-> Sequencing is managed using EN (Enable) and PG (Power Good) pins chained between power ICs. See Pg8 on ([DS181](https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet))
+The rails come up in order (1.0V, then 1.8V, then the rest) by chaining each regulator's Power Good pin to the next one's Enable pin, following [DS181](https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet).
 
-### Interfaces
-**CM4 INTERFACES**
-| CM4 Interface | Notes |
-|---|---|
-| **HDMI** | Length matched, 100Ω  Differential|
-| **USB** | Length matched, 90Ω  Differential|
-| **DSI** | Length matched, 100Ω  Differential |
-| **SD Card** |  Length matched, 50Ω |
-| **PCIe 2.0 x1** | ±1ps Length matched , 90Ω Differential (See ([Pg7 2.3](https://pip-assets.raspberrypi.com/categories/634-raspberry-pi-compute-module-4/documents/RP-008168-DS-4-cm4-datasheet.pdf)) ) |
-| **DEBUG LEDS** | Blue leds for debug/status |
+### High-Speed Interfaces
 
-> Impedance controlled according to the JLC06161H-3313A stack-up using the [JLCPCB impedence calculator](https://jlcpcb.com/pcb-impedance-calculator)
+| Link | Routing | Notes |
+|---|---|---|
+| **AD9364 ↔ FPGA** | 100Ω LVDS, delay matched | Dual port full duplex. The FPGA bank runs at 2.5V because LVDS needs it |
+| **PCIe 2.0 x1** | 90Ω differential | Uses the FPGA's GTP transceivers, the reason I picked the CSG325 package |
+| **HDMI, DSI** | 100Ω differential, length matched | From the CM4 |
+| **USB 2.0** | 90Ω differential | USB-C to the FPGA through an FT2232HL (async 245 FIFO), USB-A to the CM4 |
+| **microSD** | 50Ω, length matched | CM4 boot drive |
+| **JTAG** | 2.54mm header | FPGA programming, 1.8V |
 
-**FPGA INTERFACES**
-| FPGA Interface | Notes |
-|---|---|
-| **USB 2.0** | Routed for the asynchronous 245 FIFO mode on FT2232HL |
-| **PCIe 2.0 x1** | GTP transceivers are only supported on a few Artix-7 chips such as the CSG-325 |
-| **JTAG** | Bank_0 |
-| **Transceiver Digital Interface** | Routing configured for the DUAL PORT FULL DUPLEX MODE using the LVDS signaling standard. LVDS mode is supported on the XC7A50T-CSG325 but only when VCCO_x is supplied with 2.5V|
-| **DEBUG LEDS** | Blue leds for debug/status |
+Impedances were worked out for the JLC06161H-3313A stack-up with the [JLCPCB calculator](https://jlcpcb.com/pcb-impedance-calculator).
 
-
-
-
----
-
-###  Key Datasheets
+<details>
+<summary><b>Key datasheets</b></summary>
 
 | Part | Source |
 |---|---|
@@ -96,27 +99,23 @@ Read my <a href="https://github.com/nihcoc/PeriR/blob/main/perir-journal.md">Har
 | **XC7A50T** | [DS181 POWER](https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet) |
 | **XC7A50T** | [UG483 LAYOUT/CAPS](https://docs.amd.com/v/u/en-US/ug483_7Series_PCB) |
 | **XC7A50T** | [UG482 GTP(PCIe)](https://docs.amd.com/v/u/en-US/ug482_7Series_GTP_Transceivers) |
-| **XC7A50T** | [UG472 CLOCKING ](https://docs.amd.com/v/u/en-US/ug472_7Series_Clocking) |
-| **AD9364** | [UG673 Main Reference](https://www.analog.com/media/en/technical-documentation/data-sheets/AD9364.pdf) |
-| **AD9364** | [Overview](https://www.scribd.com/document/271013063/AD9364-Reference-Manual-UG-673) |
-| **FT2232H** | [Main Reference](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT2232H.pdf) |
-| **Compute Module 4** | [Main Reference](https://pip-assets.raspberrypi.com/categories/634-raspberry-pi-compute-module-4/documents/RP-008168-DS-4-cm4-datasheet.pdf)|
-| **TPS62130** | [Main Reference](https://www.ti.com/lit/gpn/TPS62130A)|
-| **ADP1754ACPZ-1.3-R7** | [Main Reference](https://www.analog.com/media/en/technical-documentation/data-sheets/ADP1754_1755.pdf)|
-| **NCP700BSN33T1G** | [Main Reference](https://www.onsemi.com/pdf/datasheet/ncp700b-d.pdf)|
-| **ADM7160AUJZ-1.8-R7** | [Main Reference](https://www.analog.com/media/en/technical-documentation/data-sheets/ADM7160.pdf)|
-| **TCM1-63AX+** | [Main Reference](https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf)|
-| **PGA-102+** | [Main Reference](https://www.minicircuits.com/pdfs/PGA-102+.pdf)|
+| **XC7A50T** | [UG472 CLOCKING](https://docs.amd.com/v/u/en-US/ug472_7Series_Clocking) |
+| **AD9364** | [Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/AD9364.pdf) |
+| **AD9364** | [UG-673 Reference Manual](https://www.scribd.com/document/271013063/AD9364-Reference-Manual-UG-673) |
+| **FT2232H** | [Datasheet](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT2232H.pdf) |
+| **Compute Module 4** | [Datasheet](https://pip-assets.raspberrypi.com/categories/634-raspberry-pi-compute-module-4/documents/RP-008168-DS-4-cm4-datasheet.pdf)|
+| **TPS62130** | [Datasheet](https://www.ti.com/lit/gpn/TPS62130A)|
+| **ADP1754ACPZ-1.3-R7** | [Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADP1754_1755.pdf)|
+| **NCP700BSN33T1G** | [Datasheet](https://www.onsemi.com/pdf/datasheet/ncp700b-d.pdf)|
+| **ADM7160AUJZ-1.8-R7** | [Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADM7160.pdf)|
+| **TCM1-63AX+** | [Datasheet](https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf)|
+| **PGA-102+** | [Datasheet](https://www.minicircuits.com/pdfs/PGA-102+.pdf)|
 
-
-
----
+</details>
 
 ## Hardware Status: Rev B (untested)
 
-> Rev B has not been made or tested yet and may still change.
-
-The files in `HARDWARE` are now rev B. The rev A files are [here](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE).
+Rev B is laid out but not made, and it may still change. The files in [`HARDWARE/`](HARDWARE) are rev B. The rev A files are [here](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE).
 
 ### Changes from Rev A
 
@@ -127,27 +126,22 @@ The files in `HARDWARE` are now rev B. The rev A files are [here](https://github
 - **USB/HDMI:** ESD protection on USB-C, current limits on USB-A and HDMI 5V, connector shells grounded.
 - **Fixes:** LEDs turned the right way round, QSPI flash and SD power pull-ups added, FT2232H `TEST` pin grounded.
 
----
-
 ## Software
 
-The FPGA design, CM4 driver, host library and apps for the rev B board are in this repo. They all build, but **nothing has run on hardware yet**. The FPGA pins only match the rev B board, so don't load it on rev A.
+Everything needed to go from antenna samples to an SDR app is in this repo. It all builds, but **nothing has run on hardware yet**. The FPGA pins only match rev B, so don't load it on a rev A board.
 
 | Folder | What's in it |
 |---|---|
-| `fpga/` | FPGA design (Verilog), constraints and Vivado 2023.2 build scripts |
-| `host/driver/` | CM4 PCIe kernel module |
-| `host/library/`, `host/transport/` | `libperir`, the host library, over PCIe (CM4) or USB (Linux/Windows PC) |
-| `host/tools/` | `perir` command-line tool |
-| `python/` | Python binding |
-| `soapy/` | SoapySDR module, for GNU Radio, GQRX, SDR++ and others |
-| `software/` | Touch/desktop radio app for the CM4 (Qt 5) |
-| `examples/` | GNU Radio, SoapySDR, Python and C++ examples |
-| `config/`, `scripts/` | Register map source, its generator and the reference downloader |
-| `docs/` | Architecture, register map, data formats, API and guides |
-| `third_party/` | Analog Devices no-OS AD9361 driver |
+| [`fpga/`](fpga) | FPGA design in Verilog, with constraints and Vivado 2023.2 build scripts |
+| [`host/`](host) | CM4 PCIe kernel driver, the `libperir` library and the `perir` command-line tool |
+| [`python/`](python) | Python binding |
+| [`soapy/`](soapy) | SoapySDR module, made for GNU Radio, GQRX, SDR++ and others |
+| [`software/`](software) | Touch-friendly radio app with spectrum and waterfall (Qt 5) |
+| [`examples/`](examples) | GNU Radio, SoapySDR, Python and C++ examples |
+| [`docs/`](docs) | Architecture, register map, data formats, API and guides |
 
-**Build**
+<details>
+<summary><b>Build it</b></summary>
 
 ```bash
 # host library + command-line tool
@@ -159,78 +153,32 @@ mkdir -p build && cd build
 vivado -mode batch -nojournal -source ../fpga/tcl/build.tcl -tclargs -stage bit
 ```
 
-Guides: [install](docs/guides/install.md) · [FPGA build](docs/guides/fpga-build.md) · [Linux drivers](docs/guides/linux-drivers.md) · [Windows USB](docs/guides/usb2-windows.md) · [SDR apps](docs/guides/sdr-apps.md) · [open questions](docs/known_open_questions.md)
+The CM4 software is written for 64-bit Raspberry Pi OS. The FPGA design uses Analog Devices' [axi_ad9361](https://github.com/analogdevicesinc/hdl/blob/main/library/axi_ad9361/axi_ad9361.v) core.
 
-**Licences:** PeriR code is under the [PeriR licence](LICENSE), except the kernel module (GPL-2.0), its shared headers (GPL-2.0 or MIT) and the generated GNU Radio example (GPL-3.0). The Analog Devices code keeps its own licence. See the [third-party notices](docs/third-party-notices.md).
+</details>
 
-**General Software**
+**Guides:** [Install](docs/guides/install.md) · [FPGA build](docs/guides/fpga-build.md) · [Linux drivers](docs/guides/linux-drivers.md) · [Windows USB](docs/guides/usb2-windows.md) · [SDR apps](docs/guides/sdr-apps.md) · [Open questions](docs/known_open_questions.md)
 
-- **OS:** [Kuiper Linux](https://wiki.analog.com/resources/tools-software/linux-software/kuiper-linux) by Analog Devices
-- **Reference HDL:** ([https://github.com/analogdevicesinc/hdl/blob/main/library/axi_ad9361/axi_ad9361.v](https://github.com/analogdevicesinc/hdl/blob/main/library/axi_ad9361/axi_ad9361.v))
+## Board Layers
 
----
-
-## Layers (Rev B)
-
-
-<img width="1340" alt="Rev B layer 1" src="IMAGES/revB_layer1.png" />
-
-
-*Layer 1(Top)*
-
-
-
-
-
-<img width="1340" alt="Rev B layer 2" src="IMAGES/revB_layer2.png" />
-
-*Layer 2(GND)*
-
-
-<img width="1340" alt="Rev B layer 3" src="IMAGES/revB_layer3.png" />
-
-
-
-
-*Layer 3*
-
-
-<img width="1340" alt="Rev B layer 4" src="IMAGES/revB_layer4.png" />
-
-
-
-*Layer 4(Power)*
-> The rev A power planes had sharp edges and uneven clearances. Redrawn in rev B.
-
-
-<img width="1340" alt="Rev B layer 5" src="IMAGES/revB_layer5.png" />
-
-
-
-*Layer 5(GND/LOW Speed Signals)*
-
-
-<img width="1340" alt="Rev B layer 6" src="IMAGES/revB_layer6.png" />
-
-
-
-
-*Layer 6(Bottom, seen through the board from the top)*
-
----
-
-<img width="2552" height="3584" alt="Fallout Zine" src="https://github.com/user-attachments/assets/a3692e8a-0c40-4a74-8f8e-e91de8aa9a11" />
-
----
-
+| Top | Bottom |
+|:---:|:---:|
+| <img alt="3D render, top" src="IMAGES/board_top.png" /> | <img alt="3D render, bottom" src="IMAGES/board_bottom.png" /> |
+| **Layer 1:** top | **Layer 2:** ground |
+| <img alt="Rev B layer 1" src="IMAGES/revB_layer1.png" /> | <img alt="Rev B layer 2" src="IMAGES/revB_layer2.png" /> |
+| **Layer 3:** TX LVDS and signals | **Layer 4:** power |
+| <img alt="Rev B layer 3" src="IMAGES/revB_layer3.png" /> | <img alt="Rev B layer 4" src="IMAGES/revB_layer4.png" /> |
+| **Layer 5:** ground and slow signals | **Layer 6:** bottom, seen through the board |
+| <img alt="Rev B layer 5" src="IMAGES/revB_layer5.png" /> | <img alt="Rev B layer 6" src="IMAGES/revB_layer6.png" /> |
 
 ## Bill of Materials
 
+About **$485** excluding shipping for the rev A parts, including the CM4 and board assembly. Parts added in rev B have no prices yet. The list is also available as a [CSV](periR_BOM.csv).
 
+> J2, J5, J7, J9 and J10: check that the listed connector fits the pads before ordering. J10 also needs a jack rated for 6A, the listed one is 3A.
 
- Total = ~$485(excl. shipping) for the rev A parts. The parts added in rev B are listed without prices.
-
- > J2, J5, J7, J9 and J10: check that the listed connector fits the pads before ordering. J10 also needs a jack rated for 6A, the listed one is 3A.
+<details>
+<summary><b>Show the full parts list</b></summary>
 
 | # | LCSC# | MPN | Manufacturer | Package | Board Ref | Description | Qty | MOQ | Unit Price ($) | Ext. Price ($) | Product Link |
 |---|-------|-----|--------------|---------|-----------|-------------|-----|-----|---------------|----------------|--------------|
@@ -316,6 +264,18 @@ Guides: [install](docs/guides/install.md) · [FPGA build](docs/guides/fpga-build
 | 80 | --- | Compute Module 4 CM4101000 WIFI Lite | RPi | --- | --- | --- | 1 | 1 | 95 | 95 | [Link](https://ar.aliexpress.com/item/1005008557413104.html?spm=a2g0o.productlist.main.2.4574vHeWvHeWo5&algo_pvid=dbca0ea5-76ce-4cef-a374-f51fa96f5d17&algo_exp_id=dbca0ea5-76ce-4cef-a374-f51fa96f5d17-1&pdp_ext_f=%7B%22order%22%3A%2256%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21AED%21291.96%21291.96%21%21%21522.94%21522.94%21%40214100f417822410718697426e529a%2112000045700124987%21sea%21AE%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3Ae64a854d%3Bm03_new_user%3A-29895&curPageLogUid=OTnqg2gbWbCW&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005008557413104%7C_p_origin_prod%3A) |
 | 81 | --- | PCBA | JLCPCB | --- | --- | 6 - Layer | 1 | 1 | 100 | 100 | --- |
 
----
-*Special Thanks to Hack Club and the fabulous people at Fallout 2026!*
+</details>
 
+## Licence
+
+PeriR is free for personal, educational and other non-commercial use under the [PeriR licence](LICENSE). The kernel driver is GPL-2.0, its shared headers are GPL-2.0 or MIT, and the generated GNU Radio example is GPL-3.0. Analog Devices code keeps its own licence. Details are in the [third-party notices](docs/third-party-notices.md).
+
+---
+
+<div align="center">
+
+<img width="420" alt="Fallout Zine" src="https://github.com/user-attachments/assets/a3692e8a-0c40-4a74-8f8e-e91de8aa9a11" />
+
+*Special thanks to Hack Club and the fabulous people at Fallout 2026!*
+
+</div>
