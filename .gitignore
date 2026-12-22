@@ -1,0 +1,26 @@
+desktop.ini
+*.part
+~$*
+
+# Vivado / build outputs
+/build/
+.Xil/
+*.jou
+*.log
+*.str
+__pycache__/
+
+# kernel module build outputs (host/driver)
+*.ko
+*.o
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+modules.order
+Module.symvers
+.tmp_versions/
+
+# Python packaging outputs (pip install of python/)
+*.egg-info/
+/python/build/

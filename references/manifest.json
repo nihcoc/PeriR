@@ -1,0 +1,629 @@
+{
+  "schema": 1,
+  "_comment": "Curated list of third-party references Claude Code may fetch into references/. Edit deliberately; fetch only what the current phase needs. Hosts not listed in allowed_hosts are refused by the script.",
+  "allowed_hosts": [
+    "github.com",
+    "gitlab.com",
+    "git.osmocom.org",
+    "analog.com",
+    "ftdichip.com",
+    "raspberrypi.com",
+    "docs.amd.com",
+    "amd.com",
+    "xilinx.com",
+    "kernel.org",
+    "intra2net.com",
+    "libusb.info",
+    "ti.com",
+    "minicircuits.com",
+    "ecsxtal.com",
+    "st.com",
+    "littelfuse.com"
+  ],
+  "repositories": [
+    {
+      "id": "pincushion",
+      "url": "https://github.com/Blinkinlabs/RaspberryPincushion",
+      "ref": null,
+      "groups": [
+        "core",
+        "pcie",
+        "hw-refs"
+      ],
+      "note": "CM4 + XC7A35T-2FGG484C baseboard. Hardware precedent only; NOT PeriR's package/pinout."
+    },
+    {
+      "id": "adi-hdl",
+      "url": "https://github.com/analogdevicesinc/hdl",
+      "ref": "2023_R2_p1",
+      "groups": [
+        "core",
+        "adi-fpga"
+      ],
+      "sparse": [
+        "/library/",
+        "/projects/common/",
+        "/projects/fmcomms2/",
+        "/projects/scripts/",
+        "/docs/library/axi_ad9361/",
+        "/docs/library/spi_engine/",
+        "/docs/library/axi_dmac/",
+        "/LICENSE*",
+        "/README*",
+        "/Makefile",
+        "/COPYING*"
+      ],
+      "note": "Pinned release for Vivado 2023.2. Sparse set covers axi_ad9361 + common libs + FMCOMMS2/3/4; extend with --sparse-add if a dependency is missing."
+    },
+    {
+      "id": "pcie-7x",
+      "url": "https://github.com/regymm/pcie_7x",
+      "ref": null,
+      "groups": [
+        "core",
+        "pcie"
+      ],
+      "note": "Open 7-series PCIE_2_1 + GTP implementation; check supported boards/license."
+    },
+    {
+      "id": "litepcie",
+      "url": "https://github.com/enjoy-digital/litepcie",
+      "ref": "master",
+      "groups": [
+        "core",
+        "pcie"
+      ],
+      "note": "Migen/LiteX-generated; reference unless generated Verilog is reproducible under PeriR constraints."
+    },
+    {
+      "id": "ft245-interface",
+      "url": "https://github.com/6thimage/FT245_interface",
+      "ref": "master",
+      "groups": [
+        "core",
+        "ftdi"
+      ],
+      "note": "FT245 async Verilog (CC0-1.0 per repo metadata - verify LICENSE)."
+    },
+    {
+      "id": "core-ftdi-bridge",
+      "url": "https://github.com/ultraembedded/core_ftdi_bridge",
+      "ref": "master",
+      "groups": [
+        "core",
+        "ftdi"
+      ],
+      "note": "GPL-2.0 per repo - inspect before any reuse."
+    },
+    {
+      "id": "freesrp-gw",
+      "url": "https://github.com/myriadrf/FreeSRP_GW",
+      "ref": "master",
+      "groups": [
+        "core",
+        "freesrp"
+      ],
+      "note": "XC7A50T-1FTG256C + MicroBlaze; different board/USB controller."
+    },
+    {
+      "id": "libfreesrp",
+      "url": "https://github.com/myriadrf/libfreesrp",
+      "ref": "master",
+      "groups": [
+        "core",
+        "freesrp"
+      ]
+    },
+    {
+      "id": "soapysdr",
+      "url": "https://github.com/pothosware/SoapySDR",
+      "ref": "master",
+      "groups": [
+        "core",
+        "soapy"
+      ],
+      "note": "Upstream has both soapy-sdr-0.8.1 and soapy-sdr-0.9.0 tags: choose and pin the version SoapyPeriR targets (module ABI/path may differ)."
+    },
+    {
+      "id": "soapy-plutosdr",
+      "url": "https://github.com/pothosware/SoapyPlutoSDR",
+      "ref": "master",
+      "groups": [
+        "core",
+        "soapy"
+      ],
+      "note": "Learn the API shape from this; it is not a drop-in driver."
+    },
+    {
+      "id": "adi-no-os",
+      "url": "https://github.com/analogdevicesinc/no-OS",
+      "ref": "2023_R2",
+      "groups": [
+        "adi-sw"
+      ],
+      "sparse": [
+        "/COPYING*",
+        "/LICENSE*",
+        "/README*",
+        "/drivers/api/",
+        "/drivers/axi_core/",
+        "/drivers/rf-transceiver/ad9361/",
+        "/include/",
+        "/projects/ad9361/",
+        "/util/"
+      ]
+    },
+    {
+      "id": "adi-linux",
+      "url": "https://github.com/analogdevicesinc/linux",
+      "ref": "main",
+      "groups": [
+        "adi-sw"
+      ],
+      "sparse": [
+        "/drivers/iio/adc/ad9361*",
+        "/drivers/iio/adc/cf_axi_adc*",
+        "/drivers/iio/frequency/cf_axi_dds*",
+        "/include/linux/iio/adc/ad9361*",
+        "/include/linux/iio/adc/cf_axi_adc*",
+        "/Documentation/devicetree/bindings/iio/adc/adi,ad9361*",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "note": "Sparse: AD9361 driver files only (full kernel tree is multi-GB). Pin a release branch/tag later if you depend on it."
+    },
+    {
+      "id": "libiio",
+      "url": "https://github.com/analogdevicesinc/libiio",
+      "ref": "main",
+      "groups": [
+        "adi-sw"
+      ],
+      "note": "Upstream has a 1.0 release-candidate API line; check libiio vs libad9361-iio compatibility."
+    },
+    {
+      "id": "libad9361-iio",
+      "url": "https://github.com/analogdevicesinc/libad9361-iio",
+      "ref": "main",
+      "groups": [
+        "adi-sw"
+      ]
+    },
+    {
+      "id": "pyadi-iio",
+      "url": "https://github.com/analogdevicesinc/pyadi-iio",
+      "ref": "main",
+      "groups": [
+        "adi-sw",
+        "python"
+      ]
+    },
+    {
+      "id": "iio-oscilloscope",
+      "url": "https://github.com/analogdevicesinc/iio-oscilloscope",
+      "ref": "main",
+      "groups": [
+        "adi-sw"
+      ]
+    },
+    {
+      "id": "rpi-linux",
+      "url": "https://github.com/raspberrypi/linux",
+      "ref": null,
+      "groups": [
+        "pcie"
+      ],
+      "sparse": [
+        "/drivers/pci/controller/pcie-brcmstb.c",
+        "/arch/arm/boot/dts/**/bcm2711*",
+        "/arch/arm64/boot/dts/broadcom/bcm2711*",
+        "/arch/arm/boot/dts/overlays/*pcie*",
+        "/Documentation/PCI/",
+        "/Documentation/core-api/dma-api*",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "note": "Sparse. ref=None means the upstream default branch (a moving branch): pick the branch matching the kernel on the CM4 and pin it."
+    },
+    {
+      "id": "dma-ip-drivers",
+      "url": "https://github.com/Xilinx/dma_ip_drivers",
+      "ref": "master",
+      "groups": [
+        "pcie"
+      ],
+      "note": "QDMA targets UltraScale+; concepts only, not an Artix-7 Gen2 drop-in."
+    },
+    {
+      "id": "nitefury",
+      "url": "https://github.com/RHSResearchLLC/NiteFury-and-LiteFury",
+      "ref": "master",
+      "groups": [
+        "hw-refs",
+        "pcie"
+      ]
+    },
+    {
+      "id": "proto245",
+      "url": "https://github.com/esynr3z/proto245",
+      "ref": "master",
+      "groups": [
+        "ftdi"
+      ],
+      "note": "SystemVerilog FT245 async/sync cores: reference only (PeriR RTL must be Verilog-2001); verify license."
+    },
+    {
+      "id": "libftdi",
+      "url": "https://github.com/lipro/libftdi",
+      "ref": "master",
+      "groups": [
+        "ftdi"
+      ],
+      "note": "Mirror; official project page: https://www.intra2net.com/en/developer/libftdi/"
+    },
+    {
+      "id": "libusb",
+      "url": "https://github.com/libusb/libusb",
+      "ref": "master",
+      "groups": [
+        "ftdi"
+      ]
+    },
+    {
+      "id": "freesrp-fx3",
+      "url": "https://github.com/myriadrf/FreeSRP_FX3",
+      "ref": "master",
+      "groups": [
+        "freesrp"
+      ]
+    },
+    {
+      "id": "freesrp-docs",
+      "url": "https://github.com/FreeSRP/docs",
+      "ref": "master",
+      "groups": [
+        "freesrp"
+      ]
+    },
+    {
+      "id": "gr-osmosdr",
+      "url": "https://github.com/osmocom/gr-osmosdr",
+      "ref": "master",
+      "groups": [
+        "soapy",
+        "freesrp"
+      ]
+    },
+    {
+      "id": "soapy-remote",
+      "url": "https://github.com/pothosware/SoapyRemote",
+      "ref": "master",
+      "groups": [
+        "soapy"
+      ]
+    },
+    {
+      "id": "gnuradio-soapy",
+      "url": "https://github.com/gnuradio/gnuradio",
+      "ref": "main",
+      "groups": [
+        "soapy"
+      ],
+      "sparse": [
+        "/gr-soapy/",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "note": "Sparse: gr-soapy only (in-tree since GNU Radio 3.10)."
+    },
+    {
+      "id": "sdrpp",
+      "url": "https://github.com/AlexandreRouma/SDRPlusPlus",
+      "ref": "master",
+      "groups": [
+        "sdr-apps"
+      ],
+      "sparse": [
+        "/source_modules/",
+        "/CMakeLists.txt",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "note": "Sparse: source modules (soapy_source, plutosdr_source, ...)."
+    },
+    {
+      "id": "gqrx",
+      "url": "https://github.com/gqrx-sdr/gqrx",
+      "ref": "master",
+      "groups": [
+        "sdr-apps"
+      ]
+    },
+    {
+      "id": "sdrangel",
+      "url": "https://github.com/f4exb/sdrangel",
+      "ref": "master",
+      "groups": [
+        "sdr-apps"
+      ],
+      "sparse": [
+        "/plugins/samplesource/soapysdrinput/",
+        "/plugins/samplesource/soapysdroutput/",
+        "/sdrbase/soapysdr/",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "note": "Sparse paths are best-effort; confirm layout and extend with --sparse-add."
+    },
+    {
+      "id": "cubicsdr",
+      "url": "https://github.com/cjcliffe/CubicSDR",
+      "ref": "master",
+      "groups": [
+        "sdr-apps"
+      ]
+    },
+    {
+      "id": "whiteshark",
+      "url": "https://github.com/mfkiwl/WhiteShark",
+      "ref": null,
+      "groups": [
+        "community"
+      ],
+      "note": "Vivado 2021.1-era community AD9364 + no-OS example; study only."
+    },
+    {
+      "id": "perir-main",
+      "url": "https://github.com/nihcoc/PeriR",
+      "ref": "main",
+      "groups": [
+        "core"
+      ]
+    },
+    {
+      "id": "rpi-linux-src",
+      "url": "https://github.com/raspberrypi/linux",
+      "ref": "rpi-6.18.y",
+      "groups": [
+        "cm4-build"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "ad9364-datasheet",
+      "urls": [
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/ad9364.pdf"
+      ],
+      "filename": "AD9364_datasheet.pdf",
+      "groups": [
+        "docs-core"
+      ]
+    },
+    {
+      "id": "ug570-ad9361-ref-manual",
+      "urls": [
+        "https://www.analog.com/media/en/technical-documentation/user-guides/AD9361_Reference_Manual_UG-570.pdf"
+      ],
+      "filename": "AD9361_Reference_Manual_UG-570.pdf",
+      "groups": [
+        "docs-core"
+      ]
+    },
+    {
+      "id": "ft2232h-datasheet",
+      "urls": [
+        "https://ftdichip.com/wp-content/uploads/2020/07/DS_FT2232H.pdf"
+      ],
+      "filename": "DS_FT2232H.pdf",
+      "groups": [
+        "docs-core"
+      ]
+    },
+    {
+      "id": "tn167-fifo-basics",
+      "urls": [
+        "https://ftdichip.com/wp-content/uploads/2020/08/TN_167_FIFO_Basics.pdf",
+        "https://ftdichip.com/Support/Documents/TechnicalNotes/TN_167_FIFO_Basics.pdf"
+      ],
+      "filename": "TN_167_FIFO_Basics.pdf",
+      "groups": [
+        "docs-core"
+      ],
+      "note": "Two historical URLs existed in the old bundle; the script tries both."
+    },
+    {
+      "id": "d2xx-programmers-guide",
+      "urls": [
+        "https://ftdichip.com/wp-content/uploads/2023/09/D2XX_Programmers_Guide.pdf"
+      ],
+      "filename": "D2XX_Programmers_Guide.pdf",
+      "groups": [
+        "docs-core",
+        "docs-host"
+      ]
+    },
+    {
+      "id": "cm4-datasheet",
+      "urls": [
+        "https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf"
+      ],
+      "filename": "cm4-datasheet.pdf",
+      "groups": [
+        "docs-core"
+      ]
+    },
+    {
+      "id": "ug482-gtp",
+      "urls": [
+        "https://docs.amd.com/api/khub/documents/ug482_7Series_GTP_Transceivers.pdf",
+        "https://docs.amd.com/v/u/en-US/ug482_7Series_GTP_Transceivers"
+      ],
+      "filename": "UG482_7Series_GTP_Transceivers.pdf",
+      "groups": [
+        "docs-core",
+        "docs-amd"
+      ]
+    },
+    {
+      "id": "ug475-pkg-pinout",
+      "urls": [
+        "https://docs.amd.com/v/u/en-US/ug475_7Series_Pkg_Pinout",
+        "https://docs.amd.com/api/khub/documents/kHyYQ6XzXnQwR2O~gaV~MQ/content"
+      ],
+      "filename": "UG475_7Series_Pkg_Pinout.pdf",
+      "groups": [
+        "docs-core",
+        "docs-amd"
+      ]
+    },
+    {
+      "id": "ds180-7series-overview",
+      "urls": [
+        "https://docs.amd.com/v/u/en-US/ds180_7Series_Overview"
+      ],
+      "filename": "DS180_7Series_Overview.pdf",
+      "groups": [
+        "docs-core",
+        "docs-amd"
+      ],
+      "note": "URL slug follows AMD's pattern but was not link-checked; confirms CSG325 GTP count."
+    },
+    {
+      "id": "ds181-artix7-datasheet",
+      "urls": [
+        "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet"
+      ],
+      "filename": "DS181_Artix7_Data_Sheet.pdf",
+      "groups": [
+        "docs-amd"
+      ],
+      "note": "URL slug not link-checked."
+    },
+    {
+      "id": "ug471-selectio",
+      "urls": [
+        "https://docs.amd.com/v/u/en-US/ug471_7Series_SelectIO"
+      ],
+      "filename": "UG471_7Series_SelectIO.pdf",
+      "groups": [
+        "docs-amd"
+      ]
+    },
+    {
+      "id": "ug953-7series-libraries",
+      "urls": [
+        "https://docs.amd.com/v/u/en-US/ug953-vivado-7series-libraries"
+      ],
+      "filename": "UG953_Vivado_7Series_Libraries.pdf",
+      "groups": [
+        "docs-amd"
+      ]
+    },
+    {
+      "id": "ug477-pcie-block",
+      "urls": [
+        "https://docs.amd.com/v/u/en-US/ug477_7Series_PCIe"
+      ],
+      "filename": "UG477_7Series_PCIe.pdf",
+      "groups": [
+        "docs-amd"
+      ]
+    },
+    {
+      "id": "xc7a50tcsg325-package-file",
+      "urls": [
+        "https://download.amd.com/adaptive-socs-and-fpgas/developer/adaptive-socs-and-fpgas/package-pinout-files/a7packages/xc7a50tcsg325pkg.txt"
+      ],
+      "filename": "xc7a50tcsg325pkg.txt",
+      "groups": [
+        "docs-core"
+      ]
+    },
+    {
+      "id": "tps62130a",
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
+      ],
+      "filename": "TPS62130A.pdf",
+      "groups": [
+        "docs-revb"
+      ]
+    },
+    {
+      "id": "pga-102",
+      "urls": [
+        "https://www.minicircuits.com/pdfs/PGA-102+.pdf"
+      ],
+      "filename": "PGA-102+.pdf",
+      "groups": [
+        "docs-revb"
+      ]
+    },
+    {
+      "id": "tcm1-63ax",
+      "urls": [
+        "https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf"
+      ],
+      "filename": "TCM1-63AX+.pdf",
+      "groups": [
+        "docs-revb"
+      ]
+    },
+    {
+      "id": "ecs-txo-32csmv",
+      "urls": [
+        "https://ecsxtal.com/store/pdf/ECS-TXO-32CSMV.pdf"
+      ],
+      "filename": "ECS-TXO-32CSMV.pdf",
+      "groups": [
+        "docs-revb"
+      ]
+    },
+    {
+      "id": "tps25947",
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/tps25947.pdf"
+      ],
+      "filename": "TPS25947.pdf",
+      "groups": [
+        "docs-revb"
+      ]
+    },
+    {
+      "id": "tps2553",
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
+      ],
+      "filename": "TPS2553.pdf",
+      "groups": [
+        "docs-revb"
+      ]
+    },
+    {
+      "id": "tpd2e2u06",
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf"
+      ],
+      "filename": "TPD2E2U06.pdf",
+      "groups": [
+        "docs-revb"
+      ]
+    },
+    {
+      "id": "ug480",
+      "urls": [
+        "https://docs.amd.com/v/u/en-US/ug480_7Series_XADC"
+      ],
+      "filename": "ug480_7Series_XADC.pdf",
+      "groups": [
+        "docs-revb"
+      ]
+    }
+  ]
+}

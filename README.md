@@ -119,7 +119,37 @@ Read my <a href="https://github.com/nihcoc/PeriR/blob/main/perir-journal.md">Har
 
 ## Software
 
-CM4 - FPGA - AD9364 software/digital design interface is in development.
+The FPGA design, CM4 driver, host library and apps for the rev B board are in this repo. They all build, but **nothing has run on hardware yet**. The FPGA pins only match the rev B board, so don't load it on rev A.
+
+| Folder | What's in it |
+|---|---|
+| `fpga/` | FPGA design (Verilog), constraints and Vivado 2023.2 build scripts |
+| `host/driver/` | CM4 PCIe kernel module |
+| `host/library/`, `host/transport/` | `libperir`, the host library, over PCIe (CM4) or USB (Linux/Windows PC) |
+| `host/tools/` | `perir` command-line tool |
+| `python/` | Python binding |
+| `soapy/` | SoapySDR module, for GNU Radio, GQRX, SDR++ and others |
+| `software/` | Touch/desktop radio app for the CM4 (Qt 5) |
+| `examples/` | GNU Radio, SoapySDR, Python and C++ examples |
+| `config/`, `scripts/` | Register map source, its generator and the reference downloader |
+| `docs/` | Architecture, register map, data formats, API and guides |
+| `third_party/` | Analog Devices no-OS AD9361 driver |
+
+**Build**
+
+```bash
+# host library + command-line tool
+cmake -S host/tools -B build/tools && cmake --build build/tools
+
+# FPGA (Vivado 2023.2)
+python3 scripts/fetch_references.py fetch --id adi-hdl --locked
+mkdir -p build && cd build
+vivado -mode batch -nojournal -source ../fpga/tcl/build.tcl -tclargs -stage bit
+```
+
+Guides: [install](docs/guides/install.md) · [FPGA build](docs/guides/fpga-build.md) · [Linux drivers](docs/guides/linux-drivers.md) · [Windows USB](docs/guides/usb2-windows.md) · [SDR apps](docs/guides/sdr-apps.md) · [open questions](docs/known_open_questions.md)
+
+**Licences:** PeriR code is under the [PeriR licence](LICENSE), except the kernel module (GPL-2.0), its shared headers (GPL-2.0 or MIT) and the generated GNU Radio example (GPL-3.0). The Analog Devices code keeps its own licence. See the [third-party notices](docs/third-party-notices.md).
 
 **General Software**
 
@@ -133,7 +163,7 @@ CM4 - FPGA - AD9364 software/digital design interface is in development.
 I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
 
 - **Rev A hardware ([the earlier files in this repo](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](https://github.com/nihcoc/PeriR/blob/main/perir-journal.md).
-- **Firmware and software (in development, not in this repo yet):** Claude wrote most of the new FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase.
+- **Firmware and software (in this repo, still in development):** Claude wrote most of the new FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase.
 - **Rev B board (the current files in `HARDWARE`, still in development):** Claude reviewed my rev A design, then made the rev B schematic and PCB layout changes at my direction.
 
 The rev B board has not been made yet, and none of the new firmware or software has been tested on hardware.

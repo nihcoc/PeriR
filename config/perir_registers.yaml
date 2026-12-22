@@ -1,0 +1,483 @@
+# PeriR register and protocol definition: the single source.
+#
+# scripts/gen_registers.py turns this file into
+#   fpga/rtl/perir_regs.vh          (Verilog defines, Phase 2)
+#   docs/register_map.md            (generated summary table between marker comments)
+# and later the C uapi header (Phase 3) and Python constants (Phase 5).
+# Edit this file, then run: python3 scripts/gen_registers.py
+# The prose and rationale stay in docs/register_map.md.
+#
+# Access classes (docs/register_map.md section 3):
+#   RO, RW, RW1C, WO, ANY_WO (OWNER_CTRL only), FIFO_WO, FIFO_RO
+# reset: an integer, or "build" (synthesis constant) or "live" (status, no storage).
+# Field bits: [msb, lsb]; a single bit is [n, n].
+# rev: "B" marks registers/fields that only have pins on the rev B board (Q50).
+
+map:
+  name: PERIR
+  window_bytes: 0x20000
+  version: {major: 0, minor: 1, patch: 0}
+
+constants:
+  ID_VALUE:            {value: 0x50455249, desc: 'ASCII "PERI", P in bits 31:24'}
+  REGMAP_VERSION:      {value: 1,          desc: "register-map version in PROTO[7:0]"}
+  USB_PROTO_VERSION:   {value: 1,          desc: "USB protocol major version in PROTO[15:8]"}
+  BLOCK_VERSION:       {value: 1,          desc: "block-header version in PROTO[23:16]"}
+  BLOCK_MAGIC:         {value: 0x4B425250, desc: 'bytes 50 52 42 4B ("PRBK") read as a little-endian 32-bit word'}
+  BLOCK_HDR_BYTES:     {value: 32,         desc: "stream block header size (data_formats.md 2.2)"}
+  PCIE_BLOCK_BYTES:    {value: 4096,       desc: "one XDMA descriptor / AXI4-Stream packet"}
+  PCIE_BLOCK_SAMPLES:  {value: 1016,       desc: "(4096 - 32) / 4"}
+  USB_MAX_PAYLOAD:     {value: 2048,       desc: "USB frame payload limit"}
+  USB_FRAME_OVERHEAD:  {value: 14,         desc: "USB frame header (12) + payload CRC (2)"}
+  USB_BLOCK_SAMPLES_DEFAULT: {value: 248,  desc: "USB_BLOCK_SAMPLES reset value (1024-byte CS16 block)"}
+  LEASE_MS_DEFAULT:    {value: 2000,       desc: "USB owner lease"}
+  SPI_FIFO_LOG2_DEPTH: {value: 8,          desc: "256 words per SPI FIFO, reported in CAPS2[23:16]"}
+  R_MAX:               {value: 256,        desc: "USB decimation/interpolation limit target (Q43); CAPS2[15:0]"}
+  OWNER_NONE:          {value: 0,          desc: "OWNER code"}
+  OWNER_PCIE:          {value: 1,          desc: "OWNER / TRANSPORT code"}
+  OWNER_USB:           {value: 2,          desc: "OWNER / TRANSPORT code"}
+  SPI_OP_WRITE:        {value: 0,          desc: "SPI_CMD.OP"}
+  SPI_OP_READ:         {value: 1,          desc: "SPI_CMD.OP"}
+  SPI_OP_DELAY:        {value: 2,          desc: "SPI_CMD.OP"}
+  SPI_RSP_EMPTY_WORD:  {value: 0x80000000, desc: "value read from SPI_RSP when the FIFO is empty"}
+  BLK_FLAG_DISCONT:    {value: 0x01,       desc: "block header FLAGS bit0: samples lost before this block"}
+  BLK_FLAG_FIRST:      {value: 0x02,       desc: "block header FLAGS bit1: first block of a stream"}
+  BLK_FLAG_LAST:       {value: 0x04,       desc: "block header FLAGS bit2: last block of a burst/stream"}
+  BLK_FLAG_PARTIAL:    {value: 0x08,       desc: "block header FLAGS bit3: fewer samples than the nominal size"}
+  BLK_FMT_CS16:        {value: 0,          desc: "block header FMT"}
+  BLK_FMT_CS8:         {value: 1,          desc: "block header FMT (USB only)"}
+  # USB byte-stream protocol (docs/data_formats.md section 3; Phase 4)
+  USB_SYNC0:           {value: 0xA5,       desc: "first SYNC byte on the wire"}
+  USB_SYNC1:           {value: 0x5A,       desc: "second SYNC byte on the wire"}
+  USB_HDR_BYTES:       {value: 12,         desc: "frame header incl. HCRC; payload CRC follows the payload"}
+  USB_CRC_POLY:        {value: 0x1021,     desc: "CRC-16/CCITT-FALSE polynomial (init 0xFFFF, no reflection, no xorout)"}
+  USB_CRC_INIT:        {value: 0xFFFF,     desc: "CRC-16/CCITT-FALSE initial value; also PCRC of an empty payload"}
+  USB_TYPE_CMD:        {value: 0x01,       desc: "frame TYPE host -> FPGA command"}
+  USB_TYPE_RSP:        {value: 0x02,       desc: "frame TYPE FPGA -> host response"}
+  USB_TYPE_EVT:        {value: 0x03,       desc: "frame TYPE FPGA -> host event"}
+  USB_TYPE_RX_DATA:    {value: 0x10,       desc: "frame TYPE FPGA -> host stream block"}
+  USB_TYPE_TX_DATA:    {value: 0x11,       desc: "frame TYPE host -> FPGA stream block"}
+  USB_OP_PING:         {value: 0x0000,     desc: "echo 0..64 bytes"}
+  USB_OP_IDENT:        {value: 0x0001,     desc: "ID, VERSION, BUILD_ID, PROTO, CAPS, CAPS2"}
+  USB_OP_REG_WRITE:    {value: 0x0010,     desc: "N x {addr, data}"}
+  USB_OP_REG_READ:     {value: 0x0011,     desc: "N x addr"}
+  USB_OP_FIFO_WRITE:   {value: 0x0012,     desc: "addr, N x data"}
+  USB_OP_FIFO_READ:    {value: 0x0013,     desc: "addr, count, reserved"}
+  USB_PING_MAX:        {value: 64,         desc: "PING payload limit"}
+  USB_REG_WRITE_MAX:   {value: 128,        desc: "REG_WRITE N limit"}
+  USB_REG_READ_MAX:    {value: 256,        desc: "REG_READ N limit"}
+  USB_FIFO_MAX:        {value: 256,        desc: "FIFO_WRITE / FIFO_READ word limit"}
+  USB_ST_OK:           {value: 0x0000,     desc: "STATUS16"}
+  USB_ST_UNSUPPORTED:  {value: 0x0001,     desc: "STATUS16 unknown type/opcode"}
+  USB_ST_BAD_ARG:      {value: 0x0002,     desc: "STATUS16 length/alignment/count/address/value"}
+  USB_ST_NOT_OWNER:    {value: 0x0003,     desc: "STATUS16 write without ownership"}
+  USB_ST_BUSY:         {value: 0x0004,     desc: "STATUS16 resource busy"}
+  USB_ST_TIMEOUT:      {value: 0x0005,     desc: "STATUS16 register fabric (ADI window) timeout"}
+  USB_ST_FRAMING:      {value: 0x0006,     desc: "STATUS16 host-side only"}
+  USB_ST_INTERNAL:     {value: 0x0007,     desc: "STATUS16 FPGA fault"}
+  USB_EVT_IRQ:         {value: 0x0100,     desc: "EVT: IRQ_STATUS snapshot"}
+  USB_EVT_OWNER:       {value: 0x0101,     desc: "EVT: owner changed, payload new OWNER code"}
+  USB_ACTIVE_MS:       {value: 1000,       desc: "STATUS.USB_ACTIVE: valid frame within this time"}
+  CIC_STAGES:          {value: 4,          desc: "USB CIC decimator/interpolator order (Q43)"}
+
+# PCIe identity and DMA ring defaults (Phase 3; docs/architecture.md section 6, Q39).
+# Emitted to the C header (host/driver/include/perir_regs.h) and to fpga/tcl/perir_pcie_ids.tcl
+# (the XDMA customisation), so the IP and the kernel module cannot disagree.
+pcie:
+  VENDOR_ID:           {value: 0x10EE,   desc: "AMD vendor ID (acceptable for a non-commercial board, Q39)"}
+  DEVICE_ID:           {value: 0x7A11,   desc: "PeriR device ID (non-default, so AMD's XDMA driver does not bind)"}
+  SUBSYS_VENDOR_ID:    {value: 0x10EE,   desc: "subsystem vendor ID"}
+  SUBSYS_ID:           {value: 0x5052,   desc: 'subsystem ID, ASCII "PR"'}
+  CLASS_CODE:          {value: 0x118000, desc: "signal-processing controller, other (the IP default 070001 is a 16450 UART class)"}
+  NBLK_DEFAULT:        {value: 512,      desc: "blocks per DMA ring (2 MiB)"}
+  NBLK_MAX:            {value: 1023,     desc: "10-bit descriptor credit counter limit (PG195 SGDMA Descriptor Credits 0x8C)"}
+  IRQ_EVERY_DEFAULT:   {value: 8,        desc: "Completed bit (interrupt) on every K-th descriptor"}
+
+# XDMA DMA register space in BAR1 (PG195 v4.1, "PCIe to DMA Address Format":
+# address = target[15:12] | channel[11:8] | byte offset[7:0]). Only what PeriR uses. C header only.
+xdma:
+  H2C0_BASE:           {value: 0x0000, desc: "target 0x0 H2C channel 0 (PG195 H2C Channel Registers)"}
+  C2H0_BASE:           {value: 0x1000, desc: "target 0x1 C2H channel 0"}
+  IRQ_BASE:            {value: 0x2000, desc: "target 0x2 IRQ block"}
+  CFG_BASE:            {value: 0x3000, desc: "target 0x3 config block"}
+  H2C0_SGDMA_BASE:     {value: 0x4000, desc: "target 0x4 H2C SGDMA channel 0"}
+  C2H0_SGDMA_BASE:     {value: 0x5000, desc: "target 0x5 C2H SGDMA channel 0"}
+  SGDMA_COMMON_BASE:   {value: 0x6000, desc: "target 0x6 SGDMA common"}
+  MSIX_TABLE:          {value: 0x8000, desc: "MSI-X vector table (PG195 MSI-X Vector Table and PBA; pf0_msix_cap_table_offset 0x8000)"}
+  CH_IDENTIFIER:       {value: 0x00, desc: "channel identifier: [31:20] 0x1FC subsystem id, [19:16] target"}
+  CH_CONTROL:          {value: 0x04, desc: "channel control (RW)"}
+  CH_CONTROL_W1S:      {value: 0x08, desc: "channel control, write 1 to set"}
+  CH_CONTROL_W1C:      {value: 0x0C, desc: "channel control, write 1 to clear"}
+  CH_STATUS:           {value: 0x40, desc: "channel status (RW1C)"}
+  CH_STATUS_RC:        {value: 0x44, desc: "channel status, clear on read"}
+  CH_COMPLETED:        {value: 0x48, desc: "completed descriptor count, reset on Run rising"}
+  CH_INT_ENABLE:       {value: 0x90, desc: "channel interrupt enable mask"}
+  CTRL_RUN:            {value: 0x00000001, desc: "control bit0 Run"}
+  CTRL_IE_DESC_STOPPED: {value: 0x00000002, desc: "control bit1 ie_descriptor_stopped"}
+  CTRL_IE_DESC_COMPLETED: {value: 0x00000004, desc: "control bit2 ie_descriptor_completed"}
+  CTRL_IE_ALIGN_MISMATCH: {value: 0x00000008, desc: "control bit3"}
+  CTRL_IE_MAGIC_STOPPED: {value: 0x00000010, desc: "control bit4"}
+  CTRL_IE_INVALID_LENGTH: {value: 0x00000020, desc: "control bit5"}
+  CTRL_IE_IDLE_STOPPED: {value: 0x00000040, desc: "control bit6"}
+  CTRL_IE_READ_ERROR:  {value: 0x00003E00, desc: "control bits 13:9"}
+  CTRL_IE_WRITE_ERROR: {value: 0x0007C000, desc: "control bits 18:14"}
+  CTRL_IE_DESC_ERROR:  {value: 0x00F80000, desc: "control bits 23:19"}
+  STAT_BUSY:           {value: 0x00000001, desc: "status bit0 Busy (RO)"}
+  STAT_ERROR_MASK:     {value: 0x00FFFE38, desc: "status: align_mismatch[3], magic_stopped[4], invalid_length[5], read_error[13:9], write_error[18:14], descr_error[23:19]"}
+  IRQ_USER_INT_EN:     {value: 0x04, desc: "IRQ block user interrupt enable mask (one bit per usr_irq_req)"}
+  IRQ_CHANNEL_INT_EN:  {value: 0x10, desc: "IRQ block channel interrupt enable mask: H2C bits from 0, then C2H"}
+  IRQ_USER_INT_REQ:    {value: 0x40, desc: "IRQ block user interrupt request (RO)"}
+  IRQ_CHANNEL_INT_REQ: {value: 0x44, desc: "IRQ block channel interrupt request (RO)"}
+  IRQ_USER_VECTOR:     {value: 0x80, desc: "user vector numbers: usr_irq_req[0] in bits 4:0"}
+  IRQ_CHANNEL_VECTOR:  {value: 0xA0, desc: "channel vector numbers: with 1 H2C, H2C0 in 4:0 and C2H0 in 12:8"}
+  SGDMA_DESC_LO:       {value: 0x80, desc: "SGDMA first descriptor address [31:0]"}
+  SGDMA_DESC_HI:       {value: 0x84, desc: "SGDMA first descriptor address [63:32]"}
+  SGDMA_DESC_ADJ:      {value: 0x88, desc: "SGDMA extra adjacent descriptors [5:0]"}
+  SGDMA_DESC_CREDITS:  {value: 0x8C, desc: "SGDMA descriptor credits [9:0], writes add credits"}
+  SGDMA_CREDIT_MODE:   {value: 0x20, desc: "SGDMA common credit mode enable: H2C bits 3:0, C2H bits 19:16"}
+  DESC_MAGIC:          {value: 0xAD4B, desc: "descriptor Magic[15:0] at word 0 bits 31:16"}
+  DESC_CTRL_STOP:      {value: 0x01, desc: "descriptor Control bit0 Stop"}
+  DESC_CTRL_COMPLETED: {value: 0x02, desc: "descriptor Control bit1 Completed (interrupt after this descriptor)"}
+  DESC_CTRL_EOP:       {value: 0x10, desc: "descriptor Control bit4 EOP (stream)"}
+  DESC_BYTES:          {value: 32, desc: "descriptor size"}
+  C2H_WB_MAGIC:        {value: 0x52B4, desc: "C2H stream writeback WB Magic, bits 31:16 of word 0; bit0 = EOP; word 1 = Length"}
+  C2H_WB_BYTES:        {value: 8, desc: "C2H stream writeback size (must not cross 4 KiB)"}
+  SUBSYSTEM_ID:        {value: 0x1FC, desc: "identifier [31:20] of every XDMA target"}
+
+windows:
+  - {name: ADI, base: 0x10000, bytes: 0x10000, desc: "ADI axi_ad9361 slave (16-bit address): RX +0x0000, TX +0x4000, TDD +0x8000"}
+
+blocks:
+  - name: SYS
+    base: 0x00000
+    regs:
+      - name: ID
+        offset: 0x000
+        access: RO
+        reset: 0x50455249
+        desc: 'identity, ASCII "PERI"'
+      - name: VERSION
+        offset: 0x004
+        access: RO
+        reset: build
+        desc: register-map version
+        fields:
+          - {name: MAJOR, bits: [31, 24]}
+          - {name: MINOR, bits: [23, 16]}
+          - {name: PATCH, bits: [15, 0]}
+      - name: BUILD_ID
+        offset: 0x008
+        access: RO
+        reset: build
+        desc: low 32 bits of the source revision hash
+      - name: PROTO
+        offset: 0x00C
+        access: RO
+        reset: 0x00010101
+        desc: protocol versions
+        fields:
+          - {name: REGMAP, bits: [7, 0]}
+          - {name: USB, bits: [15, 8]}
+          - {name: BLOCK, bits: [23, 16]}
+      - name: CAPS
+        offset: 0x010
+        access: RO
+        reset: build
+        desc: capabilities of this build
+        fields:
+          - {name: PCIE, bits: [0, 0]}
+          - {name: USB, bits: [1, 1]}
+          - {name: RX, bits: [2, 2]}
+          - {name: TX, bits: [3, 3]}
+          - {name: USB_RX_DECIM, bits: [4, 4]}
+          - {name: USB_TX_INTERP, bits: [5, 5]}
+          - {name: CS8, bits: [6, 6]}
+          - {name: SPI_BRIDGE, bits: [7, 7]}
+          - {name: ADI_1R1T, bits: [8, 8]}
+          - {name: GAIN_UPDATE, bits: [9, 9]}
+      - name: CAPS2
+        offset: 0x014
+        access: RO
+        reset: build
+        desc: numeric capabilities
+        fields:
+          - {name: R_MAX, bits: [15, 0]}
+          - {name: SPI_FIFO_LOG2, bits: [23, 16]}
+      - name: STATUS
+        offset: 0x018
+        access: RO
+        reset: live
+        desc: live status; values from stopped clock domains are last snapshots (Q51)
+        fields:
+          - {name: MMCM_LOCKED, bits: [0, 0]}
+          - {name: DLY_RDY, bits: [1, 1]}
+          - {name: RF_CLK_ALIVE, bits: [2, 2]}
+          - {name: PCIE_LINK_UP, bits: [3, 3]}
+          - {name: AD9364_RUNNING, bits: [4, 4]}
+          - {name: USB_ACTIVE, bits: [5, 5]}
+      - name: TRANSPORT
+        offset: 0x01C
+        access: RO
+        reset: live
+        desc: transport that issued this read (inserted by the fabric)
+        fields:
+          - {name: CODE, bits: [1, 0]}
+      - name: OWNER
+        offset: 0x020
+        access: RO
+        reset: 0
+        desc: current owner and lease state
+        fields:
+          - {name: OWNER, bits: [1, 0]}
+          - {name: LEASE_EXPIRED, bits: [8, 8]}
+          - {name: LEASE_LEFT_MS, bits: [31, 16]}
+      - name: OWNER_CTRL
+        offset: 0x024
+        access: ANY_WO
+        reset: 0
+        desc: ownership request; acts on the issuing transport; self-clearing
+        fields:
+          - {name: ACQUIRE, bits: [0, 0]}
+          - {name: RELEASE, bits: [1, 1]}
+          - {name: FORCE, bits: [2, 2]}
+          - {name: HEARTBEAT, bits: [3, 3]}
+      - name: OWNER_RESULT
+        offset: 0x028
+        access: RO
+        reset: 0
+        desc: result of the last OWNER_CTRL write
+        fields:
+          - {name: RESULT, bits: [3, 0]}
+          - {name: TRANSPORT, bits: [5, 4]}
+      - name: LEASE_MS
+        offset: 0x02C
+        access: RW
+        reset: 2000
+        desc: USB owner lease in ms, 0 = off; paused while the SPI engine has work
+        fields:
+          - {name: MS, bits: [15, 0]}
+      - name: SOFT_RESET
+        offset: 0x030
+        access: WO
+        reset: 0
+        desc: self-clearing reset strobes
+        fields:
+          - {name: STREAM_RESET, bits: [0, 0]}
+          - {name: COUNTER_CLEAR, bits: [1, 1]}
+          - {name: SPI_FLUSH, bits: [2, 2]}
+      - name: IRQ_STATUS
+        offset: 0x040
+        access: RW1C
+        reset: 0
+        desc: sticky interrupt sources
+        fields:
+          - {name: RX_OVERFLOW, bits: [0, 0]}
+          - {name: TX_UNDERRUN, bits: [1, 1]}
+          - {name: SPI_IDLE, bits: [2, 2]}
+          - {name: OWNER_CHANGED, bits: [3, 3]}
+          - {name: LEASE_EXPIRED, bits: [4, 4]}
+          - {name: USB_FRAMING_ERR, bits: [5, 5]}
+          - {name: RF_CLK_LOST, bits: [6, 6]}
+      - name: IRQ_ENABLE
+        offset: 0x044
+        access: RW
+        reset: 0
+        desc: one enable bit per IRQ_STATUS bit
+        fields:
+          - {name: MASK, bits: [6, 0]}
+      - name: SCRATCH
+        offset: 0x050
+        access: RW
+        reset: 0
+        desc: software-visible test word
+
+  - name: SPI
+    base: 0x01000
+    regs:
+      - name: SPI_CTRL
+        offset: 0x000
+        access: RW
+        reset: 0x00000901
+        desc: SPI master control; SPI_CLK = 100 MHz / (2 x (CLK_DIV + 1))
+        fields:
+          - {name: ENABLE, bits: [0, 0]}
+          - {name: CMD_RESET, bits: [2, 2]}
+          - {name: RSP_RESET, bits: [3, 3]}
+          - {name: CLK_DIV, bits: [15, 8]}
+      - name: SPI_STATUS
+        offset: 0x004
+        access: RO
+        reset: 0x0000000A
+        desc: SPI engine and FIFO status; bits 5-7 sticky
+        fields:
+          - {name: BUSY, bits: [0, 0]}
+          - {name: CMD_EMPTY, bits: [1, 1]}
+          - {name: CMD_FULL, bits: [2, 2]}
+          - {name: RSP_EMPTY, bits: [3, 3]}
+          - {name: RSP_FULL, bits: [4, 4]}
+          - {name: CMD_OVERFLOW, bits: [5, 5]}
+          - {name: RSP_OVERFLOW, bits: [6, 6]}
+          - {name: RSP_UNDERFLOW, bits: [7, 7]}
+      - name: SPI_CMD
+        offset: 0x008
+        access: FIFO_WO
+        reset: 0
+        desc: push one command word
+        fields:
+          - {name: OP, bits: [31, 30]}
+          - {name: ADDR, bits: [25, 16]}
+          - {name: ARG, bits: [15, 0]}
+      - name: SPI_RSP
+        offset: 0x00C
+        access: FIFO_RO
+        reset: 0x80000000
+        desc: pop one response word; 0x80000000 when empty
+        fields:
+          - {name: EMPTY, bits: [31, 31]}
+          - {name: ADDR, bits: [25, 16]}
+          - {name: DATA, bits: [7, 0]}
+      - name: SPI_LEVEL
+        offset: 0x010
+        access: RO
+        reset: 0
+        desc: FIFO fill levels
+        fields:
+          - {name: CMD, bits: [8, 0]}
+          - {name: RSP, bits: [24, 16]}
+
+  - name: STRM
+    base: 0x02000
+    regs:
+      - name: STRM_CTRL
+        offset: 0x000
+        access: RW
+        reset: 0
+        desc: stream enables and routing; RX_DEST/TX_SRC must equal the owner
+        fields:
+          - {name: RX_EN, bits: [0, 0]}
+          - {name: TX_EN, bits: [1, 1]}
+          - {name: RX_DEST, bits: [3, 2]}
+          - {name: TX_SRC, bits: [5, 4]}
+          - {name: RX_FLUSH, bits: [8, 8]}
+          - {name: TX_FLUSH, bits: [9, 9]}
+      - name: STRM_STATUS
+        offset: 0x004
+        access: RO
+        reset: 0
+        desc: stream state; overflow/underrun sticky
+        fields:
+          - {name: RX_RUNNING, bits: [0, 0]}
+          - {name: TX_RUNNING, bits: [1, 1]}
+          - {name: RX_OVERFLOW, bits: [2, 2]}
+          - {name: TX_UNDERRUN, bits: [3, 3]}
+      - {name: RX_BLOCKS, offset: 0x008, access: RO, reset: 0, desc: RX blocks handed to the transport}
+      - {name: RX_DROPPED_LO, offset: 0x00C, access: RO, reset: 0, desc: "dropped RX samples [31:0]; reading LO latches HI per transport"}
+      - {name: RX_DROPPED_HI, offset: 0x010, access: RO, reset: 0, desc: "dropped RX samples [63:32] as latched"}
+      - {name: TX_BLOCKS, offset: 0x014, access: RO, reset: 0, desc: TX blocks accepted}
+      - {name: TX_BAD_BLOCK, offset: 0x018, access: RO, reset: 0, desc: TX blocks rejected for a bad header}
+      - {name: TX_SEQ_GAPS, offset: 0x01C, access: RO, reset: 0, desc: detected TX SEQ gaps}
+      - {name: TX_UNDERRUN_LO, offset: 0x020, access: RO, reset: 0, desc: "zero samples inserted during bursts [31:0]"}
+      - {name: TX_UNDERRUN_HI, offset: 0x024, access: RO, reset: 0, desc: "zero samples inserted during bursts [63:32]"}
+      - name: USB_RX_DECIM
+        offset: 0x030
+        access: RW
+        reset: 1
+        desc: USB RX decimation R, 1 .. R_MAX
+        fields:
+          - {name: R, bits: [15, 0]}
+      - name: USB_TX_INTERP
+        offset: 0x034
+        access: RW
+        reset: 1
+        desc: USB TX interpolation R, 1 .. R_MAX
+        fields:
+          - {name: R, bits: [15, 0]}
+      - name: USB_FORMAT
+        offset: 0x038
+        access: RW
+        reset: 0
+        desc: USB sample format
+        fields:
+          - {name: CS8, bits: [0, 0]}
+      - name: USB_BLOCK_SAMPLES
+        offset: 0x03C
+        access: RW
+        reset: 248
+        desc: samples per USB block, 1 .. (2048 - 32) / bytes-per-sample
+        fields:
+          - {name: N, bits: [15, 0]}
+      - name: PCIE_BLOCK_INFO
+        offset: 0x040
+        access: RO
+        reset: 0x004003F8
+        desc: PCIe block geometry
+        fields:
+          - {name: SAMPLES, bits: [15, 0]}
+          - {name: SIZE_64B, bits: [31, 16]}
+
+  - name: USBB
+    base: 0x03000
+    regs:
+      - name: USB_CTRL
+        offset: 0x000
+        access: RW
+        reset: 0x000A0005
+        desc: FT245 bridge control
+        fields:
+          - {name: ENABLE, bits: [0, 0]}
+          - {name: FLUSH, bits: [1, 1]}
+          - {name: SIWU_AFTER_RSP, bits: [2, 2]}
+          - {name: PARSE_TIMEOUT_MS, bits: [31, 16]}
+      - name: USB_STATUS
+        offset: 0x004
+        access: RO
+        reset: live
+        desc: FT245 bridge status
+        fields:
+          - {name: ACTIVE, bits: [0, 0]}
+          - {name: TX_FIFO_FULL, bits: [1, 1]}
+          - {name: RX_FIFO_EMPTY, bits: [2, 2]}
+          - {name: RXF_ASSERTED, bits: [3, 3]}
+          - {name: TXE_ASSERTED, bits: [4, 4]}
+      - {name: USB_BYTES_RX, offset: 0x008, access: RO, reset: 0, desc: bytes read from the FT245 FIFO}
+      - {name: USB_BYTES_TX, offset: 0x00C, access: RO, reset: 0, desc: bytes written to the FT245 FIFO}
+      - {name: USB_FRAMES_RX, offset: 0x010, access: RO, reset: 0, desc: valid frames received}
+      - {name: USB_FRAMES_TX, offset: 0x014, access: RO, reset: 0, desc: frames sent}
+      - {name: USB_ERR_HCRC, offset: 0x018, access: RO, reset: 0, desc: header CRC failures}
+      - {name: USB_ERR_PCRC, offset: 0x01C, access: RO, reset: 0, desc: payload CRC failures}
+      - {name: USB_ERR_RESYNC, offset: 0x020, access: RO, reset: 0, desc: bytes discarded while resynchronising}
+      - {name: USB_ERR_TIMEOUT, offset: 0x024, access: RO, reset: 0, desc: partial-frame parser timeouts}
+      - name: USB_ACBUS_RAW
+        offset: 0x028
+        access: RO
+        reset: live
+        desc: diagnostic levels of the CLK/OE nets (no meaning in Async 245)
+        fields:
+          - {name: CLK, bits: [0, 0]}
+          - {name: OE, bits: [1, 1]}
+
+  - name: ADCTL
+    base: 0x04000
+    regs:
+      - name: AD_CTRL
+        offset: 0x000
+        access: RW
+        reset: 0
+        desc: AD9364 control pins; TX_PA_EN forced to 0 whenever STRM_CTRL is forced to 0
+        fields:
+          - {name: RESETB_RELEASE, bits: [0, 0]}
+          - {name: EN_AGC, bits: [1, 1]}
+          - {name: SYNC_IN, bits: [2, 2]}
+          - {name: UP_ENABLE, bits: [3, 3]}
+          - {name: UP_TXNRX, bits: [4, 4]}
+          - {name: TX_PA_EN, bits: [5, 5], rev: B}
+          - {name: GAIN_UPDATE, bits: [10, 10], rev: B}
+      - name: AD_STATUS
+        offset: 0x004
+        access: RO
+        reset: live
+        desc: AD9364 interface status
+        fields:
+          - {name: RF_CLK_ALIVE, bits: [0, 0]}
+          - {name: DLY_RDY, bits: [1, 1]}
+          - {name: RESETB_LEVEL, bits: [2, 2]}

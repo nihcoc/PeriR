@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+# Python binding for libperir (ctypes; the shared library is built from host/library).
+#   pip install -e python/          (inside a virtualenv)
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perir"
+version = "0.1.0"
+description = "Python binding for the PeriR SDR host library (libperir)"
+requires-python = ">=3.10"
+license = { text = "LicenseRef-PeriR-NonCommercial-1.0" }
+dependencies = []
+
+[project.optional-dependencies]
+numpy = ["numpy"]
+
+[tool.setuptools]
+packages = ["perir"]

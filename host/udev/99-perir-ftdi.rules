@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+# PeriR FT2232HL USB access for libperir (libftdi1) on Linux.
+# VID:PID 0403:6010 is FTDI's FT2232H default; it is UNCONFIRMED for PeriR until the board's
+# EEPROM is programmed (channel A = 245 FIFO, D2XX driver; docs/known_open_questions.md Q54).
+# If the EEPROM gets another PID, change it here and set PERIR_USB_PID for libperir.
+#
+# Install:  sudo cp 99-perir-ftdi.rules /etc/udev/rules.d/ && sudo udevadm control --reload
+#           and re-plug the board. Members of the plugdev group can then open it.
+# libftdi detaches the kernel's ftdi_sio driver from channel A when libperir opens it, so no
+# blacklist is needed; channel B keeps ftdi_sio (ttyUSB) if the EEPROM leaves it in UART mode.
+SUBSYSTEM=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="6010", MODE="0660", GROUP="plugdev"

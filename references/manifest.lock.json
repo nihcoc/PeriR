@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "repositories": {
+    "pincushion": {
+      "url": "https://github.com/Blinkinlabs/RaspberryPincushion",
+      "ref": null,
+      "commit": "59389fbbdf0eb96f548347a02db46d7021db8461",
+      "sparse": [],
+      "retrieved": "2026-10-31T17:59:31Z",
+      "license_files": []
+    },
+    "adi-hdl": {
+      "url": "https://github.com/analogdevicesinc/hdl",
+      "ref": "2023_R2_p1",
+      "commit": "d146370c10fdd55156de2bafdd9b24292c01b6e1",
+      "sparse": [
+        "/library/",
+        "/projects/common/",
+        "/projects/fmcomms2/",
+        "/projects/scripts/",
+        "/docs/library/axi_ad9361/",
+        "/docs/library/spi_engine/",
+        "/docs/library/axi_dmac/",
+        "/LICENSE*",
+        "/README*",
+        "/Makefile",
+        "/COPYING*"
+      ],
+      "retrieved": "2026-10-31T17:59:37Z",
+      "license_files": [
+        "LICENSE",
+        "LICENSE_ADIBSD",
+        "LICENSE_ADIJESD204",
+        "LICENSE_BSD-1-Clause",
+        "LICENSE_GPL2",
+        "LICENSE_LGPL"
+      ]
+    },
+    "pcie-7x": {
+      "url": "https://github.com/regymm/pcie_7x",
+      "ref": null,
+      "commit": "cd1c33f53401d6ce1b6ec35da17884455477c2e9",
+      "sparse": [],
+      "retrieved": "2026-10-31T17:59:39Z",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "litepcie": {
+      "url": "https://github.com/enjoy-digital/litepcie",
+      "ref": "master",
+      "commit": "cd950007151d90ab2e7e3d6c4c7d987af84dab79",
+      "sparse": [],
+      "retrieved": "2026-10-31T17:59:41Z",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "ft245-interface": {
+      "url": "https://github.com/6thimage/FT245_interface",
+      "ref": "master",
+      "commit": "a5d538af8b273ebeef40505c1109f1d6abcaa82e",
+      "sparse": [],
+      "retrieved": "2026-10-31T17:59:42Z",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "core-ftdi-bridge": {
+      "url": "https://github.com/ultraembedded/core_ftdi_bridge",
+      "ref": "master",
+      "commit": "d099493a9a2d63cb599980ea27ee4e638f86725f",
+      "sparse": [],
+      "retrieved": "2026-10-31T17:59:43Z",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "freesrp-gw": {
+      "url": "https://github.com/myriadrf/FreeSRP_GW",
+      "ref": "master",
+      "commit": "dc7e258eb8f402b27e071c1c69fb2c145b50951b",
+      "sparse": [],
+      "retrieved": "2026-10-31T17:59:46Z",
+      "license_files": [
+        "COPYING"
+      ]
+    },
+    "libfreesrp": {
+      "url": "https://github.com/myriadrf/libfreesrp",
+      "ref": "master",
+      "commit": "541e7bbfeff04f0a5759f12a2d2ae427f58e97cd",
+      "sparse": [],
+      "retrieved": "2026-10-31T17:59:47Z",
+      "license_files": [
+        "COPYING"
+      ]
+    },
+    "soapysdr": {
+      "url": "https://github.com/pothosware/SoapySDR",
+      "ref": "master",
+      "commit": "cf0c0eb5279aa202d5b3a48aee423294b10244eb",
+      "sparse": [],
+      "retrieved": "2026-10-31T17:59:49Z",
+      "license_files": [
+        "LICENSE_1_0.txt"
+      ]
+    },
+    "soapy-plutosdr": {
+      "url": "https://github.com/pothosware/SoapyPlutoSDR",
+      "ref": "master",
+      "commit": "0046115838a3c024e5f5869701c45a8d85060d6e",
+      "sparse": [],
+      "retrieved": "2026-10-31T17:59:51Z",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "perir-main": {
+      "url": "https://github.com/nihcoc/PeriR",
+      "ref": "main",
+      "commit": "47f740affc5db430763bd8c1d8741165a873f805",
+      "sparse": [],
+      "retrieved": "2026-10-31T18:55:56Z",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "rpi-linux": {
+      "url": "https://github.com/raspberrypi/linux",
+      "ref": null,
+      "commit": "31a34885388835dce2460744d7961f2b9e7dc416",
+      "sparse": [
+        "/drivers/pci/controller/pcie-brcmstb.c",
+        "/arch/arm/boot/dts/**/bcm2711*",
+        "/arch/arm64/boot/dts/broadcom/bcm2711*",
+        "/arch/arm/boot/dts/overlays/*pcie*",
+        "/Documentation/PCI/",
+        "/Documentation/core-api/dma-api*",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "retrieved": "2026-11-07T20:27:48Z",
+      "license_files": [
+        "COPYING"
+      ]
+    },
+    "adi-no-os": {
+      "url": "https://github.com/analogdevicesinc/no-OS",
+      "ref": "2023_R2",
+      "commit": "b2bf5aed693048d07bf7610157e086a92b8d6dab",
+      "sparse": [
+        "/COPYING*",
+        "/LICENSE*",
+        "/README*",
+        "/drivers/api/",
+        "/drivers/axi_core/",
+        "/drivers/rf-transceiver/ad9361/",
+        "/include/",
+        "/projects/ad9361/",
+        "/util/"
+      ],
+      "retrieved": "2026-11-08T07:04:41Z",
+      "license_files": [
+        "LICENSE",
+        "LICENSE_ADI_BSD"
+      ]
+    },
+    "gr-osmosdr": {
+      "url": "https://github.com/osmocom/gr-osmosdr",
+      "ref": "master",
+      "commit": "2f230c42d2e7471769041430973776250b8f6d1d",
+      "sparse": [],
+      "retrieved": "2026-11-08T11:36:35Z",
+      "license_files": [
+        "COPYING"
+      ]
+    },
+    "soapy-remote": {
+      "url": "https://github.com/pothosware/SoapyRemote",
+      "ref": "master",
+      "commit": "baa92793181cd93e28b3dc926b744de4f67d2283",
+      "sparse": [],
+      "retrieved": "2026-11-08T11:36:36Z",
+      "license_files": [
+        "LICENSE_1_0.txt"
+      ]
+    },
+    "gnuradio-soapy": {
+      "url": "https://github.com/gnuradio/gnuradio",
+      "ref": "main",
+      "commit": "8fa69737e2e279af24dc8f74be85a7074fc0c74b",
+      "sparse": [
+        "/gr-soapy/",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "retrieved": "2026-11-08T11:36:38Z",
+      "license_files": [
+        "COPYING"
+      ]
+    },
+    "sdrpp": {
+      "url": "https://github.com/AlexandreRouma/SDRPlusPlus",
+      "ref": "master",
+      "commit": "ea6f755ac9f746cb05e34238ec5d69e5c5d17da8",
+      "sparse": [
+        "/source_modules/",
+        "/CMakeLists.txt",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "retrieved": "2026-11-08T11:36:40Z",
+      "license_files": []
+    },
+    "gqrx": {
+      "url": "https://github.com/gqrx-sdr/gqrx",
+      "ref": "master",
+      "commit": "716f57858e64f07b29702ecd18b307bef228d22d",
+      "sparse": [],
+      "retrieved": "2026-11-08T11:36:42Z",
+      "license_files": [
+        "COPYING",
+        "LICENSE-CTK"
+      ]
+    },
+    "sdrangel": {
+      "url": "https://github.com/f4exb/sdrangel",
+      "ref": "master",
+      "commit": "596a3ac9389d50690b8e08eceb24e8e580cff10a",
+      "sparse": [
+        "/plugins/samplesource/soapysdrinput/",
+        "/plugins/samplesource/soapysdroutput/",
+        "/sdrbase/soapysdr/",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "retrieved": "2026-11-08T11:36:45Z",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "cubicsdr": {
+      "url": "https://github.com/cjcliffe/CubicSDR",
+      "ref": "master",
+      "commit": "fd82cd9ff834c9691017d0941c9e0aaa6016c40d",
+      "sparse": [],
+      "retrieved": "2026-11-08T11:36:49Z",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "rpi-linux-src": {
+      "url": "https://github.com/raspberrypi/linux",
+      "ref": "rpi-6.18.y",
+      "commit": "31a34885388835dce2460744d7961f2b9e7dc416",
+      "sparse": [],
+      "retrieved": "2026-11-08T12:47:06Z",
+      "license_files": [
+        "COPYING"
+      ]
+    }
+  },
+  "documents": {
+    "cm4-datasheet": {
+      "url": "https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf",
+      "filename": "cm4-datasheet.pdf",
+      "sha256": "d6946f8bb3e0276defa95b99b9d402a01a4805d3de02d53f835e93044ea7af97",
+      "bytes": 11057926,
+      "retrieved": "2026-10-31T18:00:41Z"
+    },
+    "ug475-pkg-pinout": {
+      "url": "https://docs.amd.com/api/khub/documents/kHyYQ6XzXnQwR2O~gaV~MQ/content",
+      "filename": "UG475_7Series_Pkg_Pinout.pdf",
+      "sha256": "8ad92ec9cc50561a9f5f14df6337fc02f715e2ee32153d81d19f355c084397a4",
+      "bytes": 30180229,
+      "retrieved": "2026-10-31T18:00:58Z"
+    },
+    "xc7a50tcsg325-package-file": {
+      "url": "https://download.amd.com/adaptive-socs-and-fpgas/developer/adaptive-socs-and-fpgas/package-pinout-files/a7packages/xc7a50tcsg325pkg.txt",
+      "filename": "xc7a50tcsg325pkg.txt",
+      "sha256": "c6b31e556d77c09036cb7aee61fac32891710a74ddb6c92e8ea75a7ab8ab5168",
+      "bytes": 35594,
+      "retrieved": "2026-10-31T18:54:14Z"
+    },
+    "tps62130a": {
+      "url": "https://www.ti.com/lit/ds/symlink/tps62130a.pdf",
+      "filename": "TPS62130A.pdf",
+      "sha256": "f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f",
+      "bytes": 2536822,
+      "retrieved": "2026-11-11T13:35:09Z"
+    },
+    "pga-102": {
+      "url": "https://www.minicircuits.com/pdfs/PGA-102+.pdf",
+      "filename": "PGA-102+.pdf",
+      "sha256": "901da415ecb54e21181e9626326d6b383a25c3c47bf2360aa4c1d1b09cabd1e2",
+      "bytes": 441738,
+      "retrieved": "2026-11-11T13:35:11Z"
+    },
+    "tcm1-63ax": {
+      "url": "https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf",
+      "filename": "TCM1-63AX+.pdf",
+      "sha256": "158414570e6f50235237b992fbfeb1eb8f45d4a801d636c39cbe6ac611a2f058",
+      "bytes": 495392,
+      "retrieved": "2026-11-11T13:35:16Z"
+    },
+    "ecs-txo-32csmv": {
+      "url": "https://ecsxtal.com/store/pdf/ECS-TXO-32CSMV.pdf",
+      "filename": "ECS-TXO-32CSMV.pdf",
+      "sha256": "c37046ada66d8357ec59dd9f001de8907978cef20e4761f7f3a4de64222a86fa",
+      "bytes": 472513,
+      "retrieved": "2026-11-11T13:35:18Z"
+    },
+    "tps25947": {
+      "url": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+      "filename": "TPS25947.pdf",
+      "sha256": "8f96de389903091650d4f462dcfad3210071c3ae7093623a7978f34baf8a65b4",
+      "bytes": 5316794,
+      "retrieved": "2026-11-11T13:35:20Z"
+    },
+    "tps2553": {
+      "url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+      "filename": "TPS2553.pdf",
+      "sha256": "edd76d150b073ae8d4addbf85f6845b8c722fbd0b35ef025ac3c9e704a6a3385",
+      "bytes": 2472498,
+      "retrieved": "2026-11-11T13:35:21Z"
+    },
+    "tpd2e2u06": {
+      "url": "https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf",
+      "filename": "TPD2E2U06.pdf",
+      "sha256": "a133b86ea3d3c3d34667339b92d3b5e98d541d10e9775d63e7cdfa153794f4ed",
+      "bytes": 785929,
+      "retrieved": "2026-11-11T13:35:22Z"
+    }
+  }
+}

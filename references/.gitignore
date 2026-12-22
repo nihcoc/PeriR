@@ -1,0 +1,8 @@
+# Large / third-party content is fetched on demand, never committed from here.
+/repositories/
+/docs/
+*.part
+!manifest.json
+!manifest.lock.json
+!README.md
+!perisder.pdf
