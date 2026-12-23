@@ -8,7 +8,7 @@ Artix-7 FPGA · AD9364 transceiver · Raspberry Pi Compute Module 4
 
 `70 MHz – 6 GHz` &nbsp; `up to 56 MHz bandwidth` &nbsp; `TX + RX` &nbsp; `PCIe + USB`
 
-[Hardware](#hardware) · [Status](#hardware-status-rev-b-untested) · [Software](#software) · [Layers](#board-layers) · [Parts](#bill-of-materials) · [Journal](perir-journal.md)
+[Hardware](#hardware) · [Status](#hardware-status-rev-b-untested) · [Software](#software) · [Schematics](#schematics) · [Layers](#board-layers) · [Parts](#bill-of-materials) · [Journal](perir-journal.md)
 
 <img width="850" alt="3D render of the PeriR rev B board" src="IMAGES/board_angle.png" />
 
@@ -186,6 +186,26 @@ The CM4 software is written for 64-bit Raspberry Pi OS. The FPGA design uses Ana
 </details>
 
 **Guides:** [Install](docs/guides/install.md) · [FPGA build](docs/guides/fpga-build.md) · [Linux drivers](docs/guides/linux-drivers.md) · [Windows USB](docs/guides/usb2-windows.md) · [SDR apps](docs/guides/sdr-apps.md) · [Open questions](docs/known_open_questions.md)
+
+## Schematics
+
+Rev B, four sheets. Click a sheet to open it at full size, or get them all as a [PDF](HARDWARE/PeriSDR_schematics.pdf).
+
+**FPGA:** Artix-7 I/O, configuration, flash, clock and PCIe
+
+<a href="IMAGES/schematics/fpga.png"><img alt="Rev B schematic, FPGA" src="IMAGES/schematics/fpga.png" /></a>
+
+**Transceiver:** AD9364, reference clock, transmitter and receiver
+
+<a href="IMAGES/schematics/transceiver.png"><img alt="Rev B schematic, Transceiver" src="IMAGES/schematics/transceiver.png" /></a>
+
+**Power:** 5V input, buck converters and low-noise supplies
+
+<a href="IMAGES/schematics/power.png"><img alt="Rev B schematic, Power" src="IMAGES/schematics/power.png" /></a>
+
+**Interfaces:** Compute Module 4, HDMI, DSI, SD card, USB and LEDs
+
+<a href="IMAGES/schematics/interfaces.png"><img alt="Rev B schematic, Interfaces" src="IMAGES/schematics/interfaces.png" /></a>
 
 ## Board Layers
 
