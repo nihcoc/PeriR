@@ -123,10 +123,32 @@ Rev B is laid out but not made, and it may still change. The files in [`HARDWARE
 - **LVDS:** TX/RX pairs matched by delay, with ground under the TX pairs on layer 4.
 - **RF:** DC blocking caps around the TX amp, wideband chokes and caps for 70 MHz to 6 GHz, ground cutouts under the SMA pads.
 - **Power:** eFuse and TVS on the 5V input, stronger power-good pull-ups, cleaner power planes.
+- **Ground:** ground fill added on layers 1, 3 and 6 of the digital side, with about 600 more vias.
 - **USB/HDMI:** ESD protection on USB-C, current limits on USB-A and HDMI 5V, connector shells grounded.
 - **Fixes:** LEDs turned the right way round, QSPI flash and SD power pull-ups added, FT2232H `TEST` pin grounded, USB-C and 12 MHz crystal pads redrawn to fit the listed parts.
 - **Silkscreen:** text cleaned up, open hardware logo removed.
 - **3D model:** every part has a 3D body, with top markings on the chips. The models made for this board are in `HARDWARE/PeriR.3dshapes`. Models from the SamacSys library (SD and DSI connectors, flash, regulators, oscillators, inductors) are not included, so those parts show no body when you open the board from this repo.
+
+#### Side by side
+
+| Rev A | Rev B |
+|:---:|:---:|
+| **Top** | Ground fill, new input protection parts, tidier labels |
+| <img alt="Top, rev A" src="IMAGES/changes/top_revA.png" /> | <img alt="Top, rev B" src="IMAGES/changes/top_revB.png" /> |
+| **Bottom** | Ground fill, surge protection (D15) by the power jack, open hardware logo removed |
+| <img alt="Bottom, rev A" src="IMAGES/changes/bottom_revA.png" /> | <img alt="Bottom, rev B" src="IMAGES/changes/bottom_revB.png" /> |
+| **5V input** | eFuse (U13) with its setting parts, and a current limit switch (U15) for USB-A |
+| <img alt="5V input, rev A" src="IMAGES/changes/power_revA.jpg" /> | <img alt="5V input, rev B" src="IMAGES/changes/power_revB.jpg" /> |
+| **TX output** | DC blocking caps on both sides of the amplifier (PGA1), and a higher-value choke (L11) |
+| <img alt="TX output, rev A" src="IMAGES/changes/rf_revA.jpg" /> | <img alt="TX output, rev B" src="IMAGES/changes/rf_revB.jpg" /> |
+| **USB-C pads** | New pads for the listed connector, now at the board edge. Shown without parts |
+| <img alt="USB-C pads, rev A" src="IMAGES/changes/usbc_revA.jpg" /> | <img alt="USB-C pads, rev B" src="IMAGES/changes/usbc_revB.jpg" /> |
+| **Layer 3, TX pairs** | Pairs matched by delay, ground fill around them |
+| <img alt="Layer 3, TX pairs, rev A" src="IMAGES/changes/tx_revA.png" /> | <img alt="Layer 3, TX pairs, rev B" src="IMAGES/changes/tx_revB.png" /> |
+| **Layer 4, power** | Cleaner plane shapes, and ground under the TX pairs |
+| <img alt="Layer 4, power, rev A" src="IMAGES/changes/l4_revA.png" /> | <img alt="Layer 4, power, rev B" src="IMAGES/changes/l4_revB.png" /> |
+
+*Rendered from the design files with the same 3D models for both. The rev A USB-C connector has no model, so it shows as bare pads.*
 
 ## Software
 
