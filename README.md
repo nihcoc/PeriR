@@ -12,7 +12,7 @@ Artix-7 FPGA · AD9364 transceiver · Raspberry Pi Compute Module 4
 
 <img width="850" alt="3D render of the PeriR rev B board" src="IMAGES/board_angle.png" />
 
-*3D render of rev B. Some parts have no 3D model, so they show as bare pads.*
+*3D render of rev B with every part fitted. The Compute Module 4 plugs in on the back and is not shown.*
 
 </div>
 
@@ -126,6 +126,7 @@ Rev B is laid out but not made, and it may still change. The files in [`HARDWARE
 - **USB/HDMI:** ESD protection on USB-C, current limits on USB-A and HDMI 5V, connector shells grounded.
 - **Fixes:** LEDs turned the right way round, QSPI flash and SD power pull-ups added, FT2232H `TEST` pin grounded, USB-C and 12 MHz crystal pads redrawn to fit the listed parts.
 - **Silkscreen:** text cleaned up, open hardware logo removed.
+- **3D model:** every part has a 3D body, with top markings on the chips. The models made for this board are in `HARDWARE/PeriR.3dshapes`. Models from the SamacSys library (SD and DSI connectors, flash, regulators, oscillators, inductors) are not included, so those parts show no body when you open the board from this repo.
 
 ## Software
 

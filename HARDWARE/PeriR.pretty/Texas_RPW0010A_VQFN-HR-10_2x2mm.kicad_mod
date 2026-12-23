@@ -258,4 +258,15 @@
 		(uuid "0422a716-8b08-4bb1-9f1c-c04de6c6c5b7")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/PeriR.3dshapes/TI_RPW_VQFN-HR-10_TPS259472.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

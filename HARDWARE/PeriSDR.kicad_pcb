@@ -538,6 +538,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_TPS22919_1CS.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0201_0603Metric"
 		(layer "F.Cu")
@@ -4975,7 +4986,7 @@
 			(uuid "317d39ae-88de-46b0-8fae-c716acb1112e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_BGA.3dshapes/Xilinx_CSG325.step"
+		(model "${KIPRJMOD}/PeriR.3dshapes/AMD_CSG325_XC7A50T.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5364,7 +5375,7 @@
 			(uuid "0dacd01a-9c3f-402d-b547-4471ca57ba33")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\TCM1-63AX+.stp"
+		(model "${KIPRJMOD}/PeriR.3dshapes/MiniCircuits_TCM1-63AX.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9603,7 +9614,18 @@
 			(uuid "4d7c1525-93e2-46de-a0fb-ef25de16d58a")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\ECS-TXO-32CSMV-400-BN-TR.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/ECS-TXO-32CSMV-400-BN-TR.stp"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_ECS-TXO_40M.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10016,6 +10038,17 @@
 			(uuid "b0c501e4-33fe-4c46-96b7-40686fe9dc4d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 90)
+			)
+		)
 	)
 	(footprint "SamacSys_Parts:685119134923"
 		(layer "F.Cu")
@@ -10454,7 +10487,7 @@
 			(uuid "18e4be00-6e09-4ebb-bb63-13b8605b32ce")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\685119134923.stp"
+		(model "${KIPRJMOD}/PeriR.3dshapes/HDMI_A_Xunpu_HDMI-001S.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11103,7 +11136,7 @@
 			(uuid "573c86a8-8724-4410-b511-25cb41cf3c26")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\MICRO-SD-CARD.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/MICRO-SD-CARD.stp"
 			(offset
 				(xyz 0 -1.070000036 0.9200000029)
 			)
@@ -12010,7 +12043,18 @@
 			(uuid "471c8557-f4ab-41d0-b164-50e0614f539e")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\ADP1754ACPZ-1.3-R7.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/ADP1754ACPZ-1.3-R7.stp"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_ADP1754.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13827,7 +13871,7 @@
 			(uuid "3ff8541b-5bc4-4249-a58f-7cec7bb54ed4")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\ESD8472MUT5G.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/ESD8472MUT5G.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14608,6 +14652,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-89-3.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_PGA-102_PGA1.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16436,6 +16491,17 @@
 			(uuid "5b55c922-20bf-4e7e-a258-70ca925193e7")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 90)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -20956,26 +21022,15 @@
 			(uuid "a80d6bf7-634e-485b-9aa7-7e2117874806")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_USER_RPICM_REPO_DIR}/CM4/CM4 Library/Raspberry-Pi-CM4-3D-Models/DF40C-100DP-0.4V_51_.step"
+		(model "${KIPRJMOD}/PeriR.3dshapes/Hirose_DF40HC-3.0-100DS_x2_CM4.step"
 			(offset
-				(xyz 6.76 3.85 -2.3)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 90 -0 -90)
-			)
-		)
-		(model "${KICAD9_USER_RPICM_REPO_DIR}/CM4/CM4 Library/Raspberry-Pi-CM4-3D-Models/DF40C-100DP-0.4V_51_.step"
-			(offset
-				(xyz 6.76 37.85 -2.3)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 90 -0 -90)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -21529,6 +21584,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_TPS2051C_VBYQ.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "SamacSys_Parts:SOT95P280X100-5N"
 		(layer "F.Cu")
@@ -21880,7 +21946,18 @@
 			(uuid "d97ac2ea-926a-410e-9f0e-f3c55a7571b4")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\ADM7160AUJZ-1.8-R7.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/ADM7160AUJZ-1.8-R7.stp"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_ADM7160_LNH.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22313,7 +22390,18 @@
 			(uuid "1e704672-e9ae-4c70-8612-b1c8534f56b5")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\ADP1754ACPZ-1.3-R7.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/ADP1754ACPZ-1.3-R7.stp"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_ADP1754.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23029,7 +23117,7 @@
 			(uuid "60039d9a-4b93-4b07-901b-e31f65d70067")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\TCM1-63AX+.stp"
+		(model "${KIPRJMOD}/PeriR.3dshapes/MiniCircuits_TCM1-63AX.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23566,7 +23654,18 @@
 			(uuid "52b39bf0-d04a-4e7b-bb3d-2ba778dbe21d")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\SG-8018CA_100.0000M-TJHSA0.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/SG-8018CA_100.0000M-TJHSA0.stp"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_SG-8018CA_100M.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24178,7 +24277,7 @@
 			(uuid "a0bb824f-0ca9-4269-9ce7-954080304599")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\61400416021.stp"
+		(model "${KIPRJMOD}/PeriR.3dshapes/USB_A_YWF_PUBFA-R23A-003.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24783,6 +24882,17 @@
 			(uuid "6eedda13-0e49-454d-93b9-af102599e56d")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/PeriR.3dshapes/TI_RPW_VQFN-HR-10_TPS259472.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -27625,7 +27735,7 @@
 			(uuid "e2c519ac-c798-49be-8d3b-9f99d8984e9d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+		(model "${KIPRJMOD}/PeriR.3dshapes/USB_C_Shouhan_TYPE-C-16PIN-2MD-073.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -30009,6 +30119,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_FT2232HL.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0201_0603Metric"
 		(layer "F.Cu")
@@ -31691,7 +31812,7 @@
 			(uuid "2eedede1-3eaf-406c-8751-f44bf51d41f5")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\ESD8472MUT5G.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/ESD8472MUT5G.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -32021,7 +32142,7 @@
 			(uuid "a52c092b-1e42-45ce-9f20-3176024cf6ac")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\OneDrive\\Documents\\KiCad\\SamacSys_Parts.3dshapes\\CONMHF1-SMD-G-T.stp"
+		(model "${KIPRJMOD}/PeriR.3dshapes/MHF1_TE_CONMHF1-SMD-G-T.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -32029,7 +32150,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -32613,7 +32734,7 @@
 			(uuid "147b9480-bab7-47d7-8568-3453bf9041cd")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\FH19SC-22S-0.5SH_09_.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/FH19SC-22S-0.5SH_09_.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33160,7 +33281,18 @@
 			(uuid "2ba341b3-bfbe-4a4c-b5fa-0ee4bad0a2a8")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\NCP700BSN33T1G.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/NCP700BSN33T1G.stp"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_NCP700B_ADU.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -36337,6 +36469,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_74LVC1G17.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_0402_1005Metric"
 		(layer "F.Cu")
@@ -38726,6 +38869,17 @@
 			(uuid "475218cd-83a8-4c15-8a25-f53579f874f4")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/PeriR.3dshapes/ADI_BC-144-7_AD9364.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0201_0603Metric"
 		(layer "F.Cu")
@@ -39536,7 +39690,7 @@
 			(uuid "c31d7ec5-a985-4570-b78c-8436a385da54")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+		(model "${KIPRJMOD}/PeriR.3dshapes/TI_RGT_VQFN-16_TPS62130A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -40699,7 +40853,7 @@
 			(uuid "ae5ae421-f963-4a6e-a88e-0f95d2f1363a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+		(model "${KIPRJMOD}/PeriR.3dshapes/TI_RGT_VQFN-16_TPS62130A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -42297,7 +42451,18 @@
 			(uuid "12471536-579d-4a58-a966-d94cb20ecdd6")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\MT25QU128ABA8ESF-0SIT.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/MT25QU128ABA8ESF-0SIT.stp"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_MT25QU128ABA.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -44475,7 +44640,7 @@
 			(uuid "009ed25d-bf08-497b-aa88-7e63647ab767")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\XFL4020-222MEB.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/XFL4020-222MEB.stp"
 			(offset
 				(xyz -0.3099999977 0 1.080000027)
 			)
@@ -47268,7 +47433,7 @@
 			(uuid "a3f4163c-a913-427c-b7e1-f0b1b10fa6e7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+		(model "${KIPRJMOD}/PeriR.3dshapes/TI_RGT_VQFN-16_TPS62130A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -47829,6 +47994,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_X3225_12M.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -57454,7 +57630,7 @@
 			(uuid "a3b2c30e-4cb0-4f61-bd60-cf3a0fb2edc5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+		(model "${KIPRJMOD}/PeriR.3dshapes/TI_RGT_VQFN-16_TPS62130A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -59100,7 +59276,7 @@
 			(uuid "7b397eb0-34f2-49f4-b96e-4bc68d5dbda0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+		(model "${KIPRJMOD}/PeriR.3dshapes/TI_RGT_VQFN-16_TPS62130A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -60450,6 +60626,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_TPD2E2U06_DT.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
@@ -61690,6 +61877,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMB.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_SMBJ6.0A_KG.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -64964,7 +65162,7 @@
 			(uuid "1c37201a-5bc5-4de9-9fb9-6582316f5c7b")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\XFL4020-222MEB.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/XFL4020-222MEB.stp"
 			(offset
 				(xyz -0.3099999977 0 1.080000027)
 			)
@@ -66357,7 +66555,18 @@
 			(uuid "b352eaa3-2943-4839-85ec-465361b16283")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\93C46B_SN.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/93C46B_SN.stp"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/PeriR.3dshapes/Mark_93LC46BI.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -68532,7 +68741,7 @@
 			(uuid "2bbce734-c214-41e1-93bf-152a17a7de3f")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\XFL4020-222MEB.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/XFL4020-222MEB.stp"
 			(offset
 				(xyz -0.3099999977 0 1.080000027)
 			)
@@ -68898,7 +69107,7 @@
 			(uuid "00dfc9a6-c609-4fff-9b1e-b18029744f78")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\XFL4020-222MEB.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/XFL4020-222MEB.stp"
 			(offset
 				(xyz -0.3099999977 0 1.080000027)
 			)
@@ -69253,7 +69462,7 @@
 			(uuid "7f9a5947-fba5-4b64-814f-6f55331ded25")
 		)
 		(embedded_fonts no)
-		(model "C:\\Users\\alfre\\Downloads\\SamacSys\\SamacSys_Parts.3dshapes\\XFL4020-222MEB.stp"
+		(model "${KIPRJMOD}/SamacSys/SamacSys_Parts.3dshapes/XFL4020-222MEB.stp"
 			(offset
 				(xyz -0.3099999977 0 1.080000027)
 			)
