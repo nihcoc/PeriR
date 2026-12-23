@@ -120,13 +120,12 @@ Rev B is laid out but not made, and it may still change. The files in [`HARDWARE
 ### Changes from Rev A
 
 - **Clock:** AD9364 `DATA_CLK` moved to a clock-capable FPGA pair. `TX_D5` changed pins too.
-- **LVDS:** TX/RX pairs matched by delay, with ground under the TX pairs on layer 4.
 - **RF:** DC blocking caps around the TX amp, wideband chokes and caps for 70 MHz to 6 GHz, ground cutouts under the SMA pads.
 - **Power:** eFuse and TVS on the 5V input, stronger power-good pull-ups, cleaner power planes.
 - **Ground:** ground fill added on layers 1, 3 and 6 of the digital side, with about 600 more vias.
 - **USB/HDMI:** ESD protection on USB-C, current limits on USB-A and HDMI 5V, connector shells grounded.
-- **Fixes:** LEDs turned the right way round, QSPI flash and SD power pull-ups added, FT2232H `TEST` pin grounded, USB-C and 12 MHz crystal pads redrawn to fit the listed parts.
-- **Silkscreen:** text cleaned up, open hardware logo removed.
+- **Fixes:** FT2232H `TEST` pin grounded, USB-C and 12 MHz crystal pads redrawn to fit the listed parts.
+- **Silkscreen:** text cleaned up.
 - **3D model:** every part has a 3D body, with top markings on the chips. The models made for this board are in `HARDWARE/PeriR.3dshapes`. Models from the SamacSys library (SD and DSI connectors, flash, regulators, oscillators, inductors) are not included, so those parts show no body when you open the board from this repo.
 
 #### Side by side
