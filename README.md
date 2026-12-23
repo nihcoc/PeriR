@@ -125,6 +125,7 @@ Rev B is laid out but not made, and it may still change. The files in [`HARDWARE
 - **Power:** eFuse and TVS on the 5V input, stronger power-good pull-ups, cleaner power planes.
 - **USB/HDMI:** ESD protection on USB-C, current limits on USB-A and HDMI 5V, connector shells grounded.
 - **Fixes:** LEDs turned the right way round, QSPI flash and SD power pull-ups added, FT2232H `TEST` pin grounded, USB-C and 12 MHz crystal pads redrawn to fit the listed parts.
+- **Silkscreen:** text cleaned up, open hardware logo removed.
 
 ## Software
 
@@ -271,7 +272,7 @@ About **$485** excluding shipping for the rev A parts, including the CM4 and boa
 
 ## Licence
 
-PeriR is free for personal, educational and other non-commercial use under the [PeriR licence](LICENSE). The kernel driver is GPL-2.0, its shared headers are GPL-2.0 or MIT, and the generated GNU Radio example is GPL-3.0. Analog Devices code keeps its own licence. Details are in the [third-party notices](docs/third-party-notices.md).
+PeriR is free for personal, educational and other non-commercial use under the [PeriR licence](LICENSE). The design files are public, but this is a source-available licence, not open source hardware: making or selling it commercially is not covered. The kernel driver is GPL-2.0, its shared headers are GPL-2.0 or MIT, and the generated GNU Radio example is GPL-3.0. Analog Devices code keeps its own licence. Details are in the [third-party notices](docs/third-party-notices.md).
 
 ---
 
