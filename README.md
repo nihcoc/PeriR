@@ -134,7 +134,7 @@ Rev B is laid out but not made, and it may still change. The files in [`HARDWARE
 |:---:|:---:|
 | **Top** | Ground fill, new input protection parts, tidier labels |
 | <img alt="Top, rev A" src="IMAGES/changes/top_revA.png" /> | <img alt="Top, rev B" src="IMAGES/changes/top_revB.png" /> |
-| **Bottom** | Ground fill, surge protection (D15) by the power jack, open hardware logo removed |
+| **Bottom** | Ground fill, surge protection (D15) by the power jack|
 | <img alt="Bottom, rev A" src="IMAGES/changes/bottom_revA.png" /> | <img alt="Bottom, rev B" src="IMAGES/changes/bottom_revB.png" /> |
 | **5V input** | eFuse (U13) with its setting parts, and a current limit switch (U15) for USB-A |
 | <img alt="5V input, rev A" src="IMAGES/changes/power_revA.jpg" /> | <img alt="5V input, rev B" src="IMAGES/changes/power_revB.jpg" /> |
