@@ -22,7 +22,7 @@ Artix-7 FPGA · AD9364 transceiver · Raspberry Pi Compute Module 4
 >
 > I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
 >
-> - **Rev A hardware ([earlier files](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](perir-journal.md) and [a 5-min timelapse of around 120 hrs of REV-A design footage](https://youtu.be/ymU1Rd3iTRc).
+> - **Rev A hardware ([earlier files](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](perir-journal.md).
 > - **Rev B hardware (current files):** Claude reviewed my rev A design, then made the schematic and PCB layout changes at my direction.
 > - **Firmware and software:** Claude wrote most of the FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase.
 
@@ -32,7 +32,7 @@ periR, short for PeriRadio, is a custom software-defined radio I designed around
 
 The goal is a powerful, compact transceiver that eventually becomes a handheld device like the HackRF Portapack.
 
-I started from the open-source [FreeSRP](http://electronics.kitchen/misc/freesrp/) by Lukas Lao Beyer and the Analog Devices [FMCOMMS4](https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms4-ebz) reference design. The whole process, including the wrong turns and about 120 hours of recordings, is in my **[hardware journal](perir-journal.md)**.
+I started from the open-source [FreeSRP](http://electronics.kitchen/misc/freesrp/) by Lukas Lao Beyer and the Analog Devices [FMCOMMS4](https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms4-ebz) reference design. The whole process, including the wrong turns and about 120 hours of recordings, is in my **[hardware journal](perir-journal.md) and also here's [a 5-min timelapse of around 120 hrs of REV-A design footage](https://youtu.be/ymU1Rd3iTRc)**.
 
 ## How It Works
 
