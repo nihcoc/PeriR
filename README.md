@@ -1,6 +1,6 @@
 <div align="center">
 
-# PeriR
+# periR
 
 **A Linux-capable software-defined radio on a single board**
 
@@ -28,7 +28,7 @@ Artix-7 FPGA · AD9364 transceiver · Raspberry Pi Compute Module 4
 
 ## About
 
-PeriR, short for PeriRadio, is a custom software-defined radio I designed around the Analog Devices AD9364 transceiver. A Xilinx Artix-7 FPGA handles the raw sample stream, and a Compute Module 4 runs Linux on the same board, so the radio doesn't need a separate PC. It can also plug into a PC over USB.
+periR, short for PeriRadio, is a custom software-defined radio I designed around the Analog Devices AD9364 transceiver. A Xilinx Artix-7 FPGA handles the raw sample stream, and a Compute Module 4 runs Linux on the same board, so the radio doesn't need a separate PC. It can also plug into a PC over USB.
 
 The goal is a powerful, compact transceiver that eventually becomes a handheld device like the HackRF Portapack.
 
